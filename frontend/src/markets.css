@@ -1,0 +1,739 @@
+.marketWorkspace .navItem,
+.marketWorkspace .primary,
+.marketWorkspace .secondary {
+  text-decoration: none;
+}
+.marketWorkspace .navItem {
+  width: auto;
+}
+.marketWorkspace .active {
+  font-weight: 660;
+}
+.marketWorkspace .topbar {
+  height: 62px;
+}
+.eodTag {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  border: 1px solid #ccdfda;
+  border-radius: 20px;
+  padding: 5px 10px;
+  background: #f1f8f4;
+  color: #28654d;
+  font-size: 11px;
+  font-weight: 620;
+}
+.eodTag i {
+  background: #258465;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.marketHeading,
+.tableIntro,
+.scanIntro,
+.quoteLine,
+.miniLabel,
+.marketSearch,
+.viewTabs,
+.pager,
+.pager > div,
+.backLink,
+.syncLine {
+  display: flex;
+  align-items: center;
+}
+.marketHeading {
+  justify-content: space-between;
+  gap: 16px;
+  margin: 5px 0 24px;
+}
+.marketHeading h1 {
+  margin: 7px 0;
+}
+.marketHeading p,
+.tableIntro small,
+.scanIntro p,
+.methodNote,
+.stockLink small,
+.algoCard > span:not(.miniLabel) {
+  color: var(--muted);
+}
+.miniLabel {
+  gap: 7px;
+  color: #516988;
+  font-size: 10px;
+  font-weight: 720;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.marketSummary {
+  display: grid;
+  grid-template-columns: 1.55fr 0.92fr 0.92fr 1.2fr;
+  gap: 11px;
+  margin-bottom: 22px;
+}
+.breadthPanel,
+.metricTile {
+  border-radius: 12px;
+  padding: 19px 17px;
+  min-width: 0;
+}
+.breadthPanel {
+  background: #172e49;
+  color: #fff;
+}
+.breadthPanel .miniLabel {
+  color: #c3d6eb;
+}
+.breadthValues {
+  display: flex;
+  gap: 18px;
+  margin: 14px 0 10px;
+}
+.breadthValues > div {
+  display: grid;
+  grid-template-columns: 16px auto;
+  align-items: center;
+  gap: 1px 4px;
+}
+.breadthValues svg {
+  color: #6ed2aa;
+}
+.breadthValues > div + div svg {
+  color: #ef9b97;
+}
+.breadthValues strong,
+.metricTile strong,
+.sourceNumber,
+.quoteLine > strong,
+.signalNumber {
+  font-size: clamp(22px, 2.1vw, 36px);
+  letter-spacing: -1.2px;
+  line-height: 1.15;
+}
+.breadthValues span {
+  grid-column: 2;
+  color: #c3d0e1;
+  font-size: 11px;
+}
+.marketBar {
+  height: 4px;
+  background: #bdc9d8;
+  border-radius: 3px;
+  display: flex;
+  overflow: hidden;
+}
+.marketBar i:first-child {
+  background: #67cba6;
+}
+.marketBar i + i {
+  background: #ec9797;
+}
+.breadthPanel small {
+  color: #c9d6e3;
+  font-size: 10px;
+  display: block;
+  margin-top: 7px;
+}
+.metricTile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  background: white;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--navy);
+}
+.metricTile > span {
+  color: #526378;
+  font-weight: 580;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.metricTile.highlighted {
+  background: #edf2ff;
+  border-color: #cfdcfb;
+}
+.highlighted > strong {
+  font-size: 24px;
+  color: #254aa8;
+}
+.highlighted:hover {
+  border-color: #7698e4;
+}
+.tableIntro {
+  justify-content: space-between;
+  gap: 14px;
+  padding: 21px 22px 16px;
+}
+.tableIntro h2 {
+  margin-bottom: 4px;
+}
+.marketSearch {
+  flex-direction: row;
+  background: #f6f8fb;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: #62748a;
+  min-height: 40px;
+}
+.marketSearch input {
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  width: min(230px, 40vw);
+  font-size: 13px;
+  outline: none;
+}
+.marketSearch:focus-within {
+  outline: 2px solid #7a9aef;
+}
+.viewTabs {
+  gap: 3px;
+  padding: 0 22px 12px;
+  overflow-x: auto;
+}
+.viewTabs button {
+  border: 0;
+  white-space: nowrap;
+  background: transparent;
+  border-radius: 6px;
+  min-height: 34px;
+  padding: 5px 11px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 580;
+}
+.viewTabs button.chosen {
+  color: #204ab8;
+  background: #eaf0ff;
+}
+.viewTabs button:hover {
+  background: #f0f3f8;
+}
+.marketTable td,
+.marketTable th {
+  padding-inline: 13px;
+}
+.marketTable td:first-child,
+.marketTable th:first-child {
+  padding-left: 22px;
+}
+.marketTable tbody tr:hover {
+  background: #f7f9fd;
+}
+.stockLink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--navy);
+}
+.stockLink:hover b {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.stockLink b {
+  font-size: 13px;
+}
+.stockLink small {
+  font-size: 11px;
+  max-width: 320px;
+}
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.series,
+.totalTag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+  background: #f0f3f8;
+  color: #566780;
+  border-radius: 4px;
+}
+.saveStock {
+  height: 33px;
+  width: 33px;
+  color: #687a94;
+}
+.saveStock.saved {
+  color: var(--blue);
+  background: #eff3ff;
+}
+.saveStock:hover {
+  color: var(--blue);
+  background: #eff3ff;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pager {
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+.pager > div {
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pager button {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  min-height: 32px;
+  min-width: 34px;
+}
+.marketWorkspace select,
+.scanSetup input {
+  min-height: 41px;
+  border: 1px solid #c5d0e0;
+  border-radius: 6px;
+  background: white;
+  color: #253956;
+  padding: 6px 9px;
+}
+.stockSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
+  gap: 16px;
+}
+.quoteLine {
+  gap: 12px;
+  margin-top: 12px;
+}
+.priceChart {
+  margin: 16px 0 5px;
+}
+.priceChart .areaChart {
+  height: 175px;
+}
+.backLink,
+.sourceGrid a {
+  color: var(--blue);
+  text-decoration: none;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.backLink {
+  margin: 0 0 16px;
+}
+.singleScreen label {
+  margin: 18px 0 8px;
+}
+.singleScreen .primary {
+  margin: 16px 0;
+}
+.signalNumber,
+.sourceNumber {
+  display: block;
+  margin-top: 12px;
+}
+.signalNumber small {
+  font-size: 15px;
+}
+.stockSplit .keyValues {
+  padding-bottom: 0;
+}
+.stockSplit .keyValues b {
+  font-size: 16px;
+}
+.scanSetup {
+  padding: 22px;
+  margin-bottom: 24px;
+  scroll-margin-top: 10px;
+}
+.scanIntro {
+  gap: 13px;
+  margin-bottom: 18px;
+}
+.scanIntro h2 {
+  margin-bottom: 4px;
+}
+.scanGlyph {
+  display: grid;
+  place-items: center;
+  height: 43px;
+  width: 43px;
+  background: #eaf0ff;
+  border-radius: 10px;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.scanIntro p,
+.methodNote {
+  font-size: 12px;
+}
+.scanSetup fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1.6fr 1.12fr 0.8fr 0.8fr auto;
+  gap: 10px;
+  align-items: end;
+}
+.scanSetup label,
+.scanSetup input,
+.scanSetup select {
+  min-width: 0;
+  width: 100%;
+}
+.algoLibrary .tableIntro {
+  padding: 0 0 14px;
+}
+.algoLibrary .miniLabel {
+  margin-bottom: 6px;
+}
+.totalTag {
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.familyTabs {
+  padding: 0 0 14px;
+}
+.algoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.algoCard {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  min-height: 142px;
+  color: var(--navy);
+}
+.algoCard > .miniLabel {
+  width: 100%;
+  justify-content: space-between;
+}
+.algoCard strong {
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+.algoCard > span:not(.miniLabel) {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.algoCard small {
+  font-size: 11px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.algoCard:hover,
+.selectedAlgo {
+  border-color: #91a9e4;
+  background: #f7f9ff;
+}
+.sourceGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.sourceGrid a {
+  display: inline-flex;
+  margin-top: 14px;
+  align-items: center;
+}
+.sourceGrid small {
+  display: block;
+  margin-top: 10px;
+}
+.sourceNumber {
+  font-size: 25px;
+}
+.sourceGrid h2,
+.singleScreen h2 {
+  margin-top: 10px;
+}
+.scanOutput {
+  margin-bottom: 24px;
+}
+.methodNote {
+  padding: 12px 20px;
+}
+.rankScore {
+  color: #294bab;
+}
+.syncLine {
+  gap: 7px;
+  color: #536887;
+  font-size: 12px;
+  margin: 0 0 12px;
+}
+@media (max-width: 1200px) {
+  .marketSummary {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+  .metricTile.highlighted {
+    display: none;
+  }
+  .scanSetup fieldset {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  }
+  .scanSetup fieldset > button {
+    align-self: end;
+  }
+  .algoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .stockSplit {
+    grid-template-columns: 1fr;
+  }
+  .marketHeading {
+    flex-wrap: wrap;
+  }
+  .marketHeading p {
+    font-size: 13px;
+  }
+  .breadthValues {
+    gap: 10px;
+  }
+  .marketSearch input {
+    width: 160px;
+  }
+  .sourceGrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+@media (max-width: 740px) {
+  .marketSummary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .breadthPanel {
+    grid-column: 1/-1;
+  }
+  .marketSummary .metricTile {
+    min-height: 102px;
+  }
+  .marketHeading .primary {
+    min-height: 40px;
+  }
+  .tableIntro {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px;
+  }
+  .marketSearch,
+  .marketSearch input {
+    width: 100%;
+  }
+  .viewTabs {
+    padding-inline: 9px;
+  }
+  .marketTable td,
+  .marketTable th {
+    padding-inline: 6px;
+  }
+  .marketTable td:first-child,
+  .marketTable th:first-child {
+    padding-left: 11px;
+  }
+  .marketTable tbody td {
+    font-size: 11px;
+  }
+  .stockLink small {
+    max-width: 150px;
+  }
+  .marketTable .optionalCell {
+    display: none;
+  }
+  .marketWorkspace .topbar {
+    padding-inline: 12px;
+  }
+  .marketWorkspace .headTools {
+    gap: 6px;
+  }
+  .marketWorkspace .topbar .headTools small {
+    font-size: 10px;
+  }
+  .marketWorkspace .crumb > span {
+    display: none;
+  }
+  .scanSetup fieldset {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scanSetup button {
+    grid-column: 1/-1;
+  }
+  .algoGrid {
+    grid-template-columns: 1fr;
+  }
+  .algoCard {
+    min-height: 114px;
+  }
+  .marketTable .viewTabs button {
+    padding: 5px 8px;
+    min-height: 40px;
+  }
+  .sourceGrid a,
+  .saveStock,
+  .pager button {
+    min-height: 40px;
+  }
+  .sourceGrid a {
+    align-items: center;
+  }
+  .breadthValues strong {
+    font-size: 26px;
+  }
+}
+.stockActions, .brokerFormActions, .brokerDialogHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stockActions { flex-wrap: wrap; }
+.brokerBuy { text-decoration: none; }
+.brokerBuy:hover { background: #183fbf; }
+.brokerIssue { max-width: 32ch; font-size: 13px; color: #903c32; }
+.brokerIssue .linkBtn { display: block; padding: 3px 0; }
+.brokerDialog {
+  width: min(460px, calc(100% - 28px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--navy);
+  box-shadow: 0 16px 64px #162c4e30;
+}
+.brokerDialog::backdrop { background: #11223c58; }
+.brokerDialogHead, .brokerFormActions { justify-content: space-between; }
+.brokerDialogHead { margin-bottom: 18px; }
+.brokerDialog fieldset {
+  border: 0; padding: 0; margin: 0; min-width: 0;
+  display: grid; gap: 12px;
+}
+.brokerDialog label { display: grid; gap: 5px; }
+.brokerDialog input, .brokerDialog select { width: 100%; min-width: 0; }
+.brokerDialog input, .brokerDialog select, .brokerSession input, .setupFields input:not([type="checkbox"]), .brokerPicker select {
+  min-height: 42px; border: 1px solid #bdc9d9; background: white; color: var(--navy);
+  padding: 8px 11px; border-radius: 7px; font-size: 14px; font-weight: 450;
+}
+.brokerQuick { display: flex; gap: 7px; flex-wrap: wrap; }
+.brokerQuick small { width: 100%; }
+.brokerQuick button {
+  font-size: 13px; font-weight: 550; color: #20469e; background: #f3f7ff;
+  border: 1px solid #d5e1fc; border-radius: 7px; padding: 8px 11px; min-height: 38px;
+}
+.brokerQuick button:hover { background: #e5edfe; }
+.brokerLinksToggle { justify-self: start; }
+.brokerHint { padding: 12px; border-radius: 7px; background: #eff5ff; color: #2a4776; }
+.brokerDialog p, .brokerDialog small { margin: 0; line-height: 1.5; }
+.brokerDialog small { display: block; }
+.brokerDialog .brokerIssue { max-width: none; }
+.brokerPreview { display: grid; gap: 5px; padding: 10px; background: #f2f5fc; font-size: 13px; }
+.brokerPreview a { overflow-wrap: anywhere; }
+.brokerFormActions { margin-top: 4px; flex-wrap: wrap; }
+
+.stockActions > a { text-decoration: none; }
+.setupFields { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 16px; }
+.setupStatus, .setupActions, .setupTitle, .setupStockPick { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.setupStatus { margin-bottom: 18px; padding: 12px 16px; border: 1px solid #cbd9ed; border-radius: 9px; background: #eff5ff; }
+.setupStatus span { color: var(--muted); margin-left: auto; }
+.setupFields .panel { margin: 0; min-width: 0; }
+.setupGrid, .setupLevel, .setupTotals { display: grid; gap: 12px; align-items: end; margin: 12px 0; }
+.setupGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.setupScan { grid-template-columns: 1.3fr 1fr 1fr; }
+.setupFields label { display: grid; gap: 5px; }
+.setupFields input, .setupFields select { min-width: 0; width: 100%; }
+.setupFields p, .setupReport p { margin: 10px 0; color: var(--muted); }
+.setupSlot { border-top: 1px solid var(--border); padding: 16px 0; }
+.setupTitle, .setupStockPick { justify-content: space-between; }
+.setupLevel { grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1fr) 30px; }
+.setupLevel > b { align-self: center; font-size: 12px; }
+.setupActions { margin: 8px 0; }
+.setupActions a, .setupMatches button { font-weight: 600; font-size: 13px; }
+.setupMatches { display: grid; padding: 6px; border: 1px solid var(--border); border-radius: 6px; }
+.setupMatches button { text-align: left; background: white; border: none; padding: 10px; }
+.setupMatches button:hover { background: #f3f6fd; }
+.brokerSession { border-left: 3px solid var(--border); padding: 4px 12px; }
+.setupShortcut, .brokerPlan a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.brokerManager { display: grid; gap: 18px; }
+.brokerBlank { padding: 18px 0; }
+.brokerBlank p, .brokerPlan p { margin: 6px 0; }
+.brokerBlank h3, .brokerAccount h3 { margin: 6px 0; }
+.brokerAccount { padding: 14px 0; border-top: 1px solid var(--border); }
+.brokerAccount .setupTitle { flex-wrap: wrap; gap: 10px; }
+.brokerDefault { white-space: nowrap; background: #e8efff; color: #243e87; font-size: 11px; padding: 3px 7px; border-radius: 4px; }
+.brokerPlan { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.brokerPicker { display: grid; gap: 5px; max-width: 100%; }
+.brokerPicker label { display: flex; align-items: center; gap: 8px; }
+.brokerPicker select { max-width: min(280px, 65vw); }
+.brokerPicker .setupActions { flex-wrap: wrap; }
+.brokerDialog { max-width: min(500px, 94vw); }
+.brokerDialog select { text-overflow: ellipsis; }
+.brokerAccount, .brokerManager > *, .brokerAccount .setupTitle > div, .stockActions, .brokerPicker .setupActions { min-width: 0; }
+.brokerAccount h3, .brokerManager p, .brokerBuy { overflow-wrap: anywhere; }
+.brokerManager .brokerSession label { display: grid; gap: 6px; }
+.brokerManager .brokerSession input { width: 100%; min-width: 0; }
+.brokerPicker .brokerBuy { white-space: normal; }
+.brokerDialog .brokerFormActions { margin-top: 16px; }
+.brokerPicker .setupActions { margin: 0; }
+.brokerWebsite { display: grid; gap: 4px; min-width: 0; }
+.brokerWebsite a { display: inline-flex; gap: 6px; align-items: center; overflow-wrap: anywhere; white-space: normal; text-decoration: none; }
+.brokerDialog .setupMatches button { overflow-wrap: anywhere; }
+.brokerManager a, .setupShortcut { color: var(--blue); }
+.brokerManager .setupActions button { min-height: 36px; }
+.brokerManager .brokerBlank { text-align: center; padding: 32px 8px; }
+.brokerManager .brokerBlank svg { color: var(--blue); }
+@media (max-width: 740px) {
+  .marketWorkspace .headTools .eodTag { display: none; }
+  .marketWorkspace .marketHeading:has(.stockActions) { align-items: flex-start; flex-direction: column; }
+  .brokerPicker label { display: grid; gap: 4px; }
+  .brokerPicker select { width: 100%; max-width: 100%; }
+  .brokerPicker, .stockActions { width: 100%; min-width: 0; }
+  .brokerDialog { padding: 16px; }
+  .brokerDialog input, .brokerDialog select, .brokerSession input, .brokerPicker select { font-size: 16px; }
+  .brokerManager { gap: 8px; }
+  .brokerAccount .setupActions { margin: 0; }
+  .brokerAccount .setupTitle { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 530px) {
+  .marketWorkspace .headTools small { display: none; }
+}
+.setupReport { min-width: 0; margin-top: 18px; }
+.setupTotals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.setupTotals strong { display: block; font-size: 19px; overflow-wrap: anywhere; }
+.setupProjection { padding: 14px 0; border-top: 1px solid var(--border); }
+.setupProjection .tableWrap { margin-top: 8px; }
+@media (max-width: 700px) {
+  .setupStatus span { margin-left: 0; }
+  .setupGrid, .setupScan { grid-template-columns: 1fr; }
+  .setupTotals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .setupLevel { grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr) 22px; gap: 6px; }
+}
+.aiControls { display: grid; gap: 18px; }
+.aiModes, .aiStockChoices { display: flex; flex-wrap: wrap; gap: 8px; }
+.aiControls label { display: grid; gap: 8px; }
+.aiControls textarea { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #d2dce6; border-radius: 8px; font: inherit; resize: vertical; }
+.aiControls input { max-width: 100%; }
+.aiAnswer { margin-top: 20px; }
+.aiAnswerText { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; margin: 18px 0; }
+.aiAnswer pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; font-size: 12px; }
+.aiAnswer details { margin-top: 20px; }

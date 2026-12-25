@@ -1,0 +1,25 @@
+{
+  "name": "stock-intelligence-api",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "feed": "node src/feed.js",
+    "test": "node --test --test-concurrency=1 tests-node/*.test.js"
+  },
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "decimal.js": "^10.6.0",
+    "express": "^5.1.0",
+    "fflate": "^0.8.2",
+    "protobufjs": "^7.5.4",
+    "swagger-ui-express": "^5.0.1",
+    "ws": "^8.18.3",
+    "zod": "^4.1.0"
+  }
+}
