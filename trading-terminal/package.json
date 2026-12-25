@@ -1,0 +1,29 @@
+{
+  "name": "delta-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "test": "vitest run",
+    "lint": "eslint backend/src frontend/src",
+    "test:e2e": "node tests/browser.mjs",
+    "format": "prettier --write backend/src frontend/src"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.50.0",
+    "prettier": "^3.7.0",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "ws": "8.23.2"
+  }
+}

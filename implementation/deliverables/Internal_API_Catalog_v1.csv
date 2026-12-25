@@ -1,0 +1,42 @@
+﻿ID,Method,Route,Purpose,Consumer
+1,GET,/session,Owner session and role,Setup / all pages
+2,POST,/logout,End owner application session,Settings
+3,GET,/integrations,Provider connection state; never secrets,Setup
+4,POST,/integrations/{id}/connect,Start approved provider authorization,Setup
+5,GET,/integrations/broker/callback,Validate broker auth result; store token securely,Broker authorization
+6,POST,/integrations/{id}/disconnect,Disconnect safely; block entries if required,Settings
+7,GET,/readiness,"Data, auth, models and risk readiness",Today / Automation
+8,GET,/profiles,List saved search profiles,Stock Finder
+9,POST,/profiles,Create validated search profile,Stock Finder
+10,POST,/profiles/{id}/versions,Create a new profile version,Stock Finder
+11,GET,/risk-config,Current limits and version,Automation & Risk
+12,PUT,/risk-config,Create reviewed replacement version; no silent override,Automation & Risk
+13,POST,/research-runs,Request idempotent research run,Today / Finder
+14,GET,/research-runs,List historical research runs,Research
+15,GET,/research-runs/{id},"Progress, cutoffs, errors and expiry",Research
+16,GET,/research-runs/{id}/candidates,Initial and final top-five ranking,Today / Finder
+17,GET,/stocks/{id}/research,"Evidence, opposing findings and freshness",Stock Research
+18,GET,/stocks/{id}/forecast,"Scenarios, horizon, costs and calibration",Stock Research
+19,GET,/market/outlook,Benchmark-specific outlook and horizon,Market Outlook
+20,GET,/market/health,"Price feed age, gaps and session",Today
+21,GET,/portfolio,Combined account and book summary,Portfolio
+22,GET,/positions,"Owned quantities, marks and protection",Portfolio
+23,GET,/orders,Broker order list with actual statuses,Orders
+24,GET,/orders/{id},"Order attempts, fills and status history",Order Detail
+25,GET,/automation,"Mode, approved strategy and entry permission",Automation
+26,POST,/live-activations,Explicit capped live activation after gates,Automation
+27,POST,/controls/halt,Persist entry halt; report in-flight requests,Emergency control
+28,POST,/controls/cancel-entries,Request cancellation of pending entries,Emergency control
+29,POST,/controls/liquidate,Request close-only action on selected owned exposure,Emergency control
+30,GET,/operations/{id},Requested/applied/partial/failed operation state,Activity
+31,GET,/performance,"Observed results, baselines and forecast quality",Performance
+32,GET,/activity,"Research, config and trading activity",Activity
+33,GET,/decisions/{id}/audit,Full input-to-fill decision lineage,Activity / Research
+34,GET,/system/health,Owner-visible service/backup/heartbeat health,Settings
+35,GET,/models,Approved bundles and evaluation summaries,Performance / Automation
+36,POST,/model-promotions,Review and promote compatible model bundle,Automation
+37,GET,/notifications,Alert history and delivery receipts,Notifications
+38,PUT,/notification-settings,Version owner channel and severity settings,Settings
+39,GET,/instruments,Eligible instruments and symbol mappings,Stock Finder
+40,GET,/data-quality,"Completeness, corrections and coverage",Settings / Performance
+WS-01,WEBSOCKET,/events,Authenticated throttled UI updates; no order commands,All monitoring pages

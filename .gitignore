@@ -1,0 +1,24 @@
+# Local Git metadata backups
+/.local-backups/
+
+# Dependencies and generated builds
+node_modules/
+dist/
+
+# Private configuration; keep shareable examples
+.env
+.env.*
+!.env.example
+
+# Local databases and test output
+var/
+playwright-report/
+test-results/
+
+# Temporary document-conversion profiles
+/brd/brd_render/soffice_*/
+
+# Local logs and operating-system files
+npm-debug.log*
+.DS_Store
+Thumbs.db

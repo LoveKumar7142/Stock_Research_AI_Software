@@ -1,0 +1,19 @@
+﻿ID,Deliverable,Responsible role,Dependencies,Acceptance criterion
+W01,Domain contracts and environments,Backend + platform,None,"IDs, schemas and isolated research/paper/live boundaries pass checks."
+W02,Owner login and provider capability spike,Integration + platform,W01,"Official auth, data rights/history and broker exit capability documented."
+W03,"Database, object storage and audit",Backend + data,W01,"Versioned records, manifests, migrations and restore fixture work."
+W04,"Instruments, calendar and history",Data engineer,W02/W03,Symbol/corporate-action/availability tests pass.
+W05,Live feed and bar pipeline,Data engineer,W04,Gap/stale detection and replay match expected bars.
+W06,Profiles and Finder UI,Frontend + backend,W01/W03/W04,Filters save correctly and exclusions are explained.
+W07,Features and baseline models,Quant/ML,W04/W05/W06,Point-in-time feature manifest and baseline report exist.
+W08,News/disclosure evidence pipeline,Backend + research,W02/W03,Deduplicated source-backed reports preserve timing.
+W09,"Outlook, ranking and scenarios",Quant/ML,W07,"Separate labels, calibration and costs evaluated chronologically."
+W10,Today and Research pages,Frontend + backend,W06/W08/W09,"Up to five candidates, evidence and WAIT/REJECT states work."
+W11,"Risk config, ledger and reservations",Backend,W03/W09,Concurrency cannot overspend; money/quantity invariants hold.
+W12,Decision and paper broker engine,Backend + quant,W08/W09/W11,Full entry/fill/exit replay works without live access.
+W13,Live broker adapter and reconciliation,Integration/backend,W02/W11/W12,"Ambiguous submission, partial fill and manual-position cases resolve safely."
+W14,"Protection, emergency and Orders UI",Backend + frontend,W12/W13,"Stop/cancel races, caps and command completion are tested."
+W15,"Performance, alerts and health",Backend + frontend/platform,W10/W12,"Baseline metrics, lineage and two-channel alert drill work."
+W16,"HA, backups and security qualification",Platform + QA,W03/W13/W14/W15,"Fenced failover, isolated restore and credential-denial tests pass."
+W17,Paper qualification and capped pilot,Owner + quant + QA,W10–W16,Preregistered data/model/operations gates pass before owner live activation.
+W18,Long-term book and expansion,Data + quant + backend,W17 + E3 coverage,"Fundamentals/dividends, months-based labels and book allocation validated."

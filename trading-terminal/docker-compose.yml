@@ -1,0 +1,43 @@
+services:
+  terminal:
+    build: .
+    ports: ["127.0.0.1:${TERMINAL_HOST_PORT:-8100}:8100"]
+    environment:
+      TRADING_MODE: paper
+      BROKER_PROVIDER: paper
+      LIVE_TRADING_ENABLED: "false"
+      TERMINAL_HOST: 0.0.0.0
+      FRONTEND_ORIGINS: http://localhost:${TERMINAL_HOST_PORT:-8100},http://127.0.0.1:${TERMINAL_HOST_PORT:-8100}
+      MYSQL_URL: mysql://terminal:${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}@mysql:3306/terminal
+      REDIS_URL: redis://redis:6379
+      MYSQL_SERVER_PUBLIC_KEY_FILE: /run/mysql-public/public_key.pem
+    volumes:
+      - terminal_mysql_public:/run/mysql-public:ro
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: terminal
+      MYSQL_USER: terminal
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - terminal_mysql:/var/lib/mysql
+      - terminal_mysql_public:/run/mysql-public
+    healthcheck:
+      test: ["CMD-SHELL","mysqladmin ping -h 127.0.0.1 --silent && test -s /var/lib/mysql/public_key.pem && { if [ ! -s /run/mysql-public/public_key.pem ] || [ /var/lib/mysql/public_key.pem -nt /run/mysql-public/public_key.pem ]; then cp /var/lib/mysql/public_key.pem /run/mysql-public/key.tmp && mv /run/mysql-public/key.tmp /run/mysql-public/public_key.pem; fi; }"]
+      interval: 5s
+      timeout: 4s
+      retries: 36
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  terminal_mysql:
+  terminal_mysql_public:
