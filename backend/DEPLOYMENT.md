@@ -48,6 +48,8 @@ Add `GROQ_API_KEY` and optionally `OPENROUTER_API_KEY` as backend secrets. Rende
 
 Render Free uses temporary disk storage and can sleep. Use demo accounts and sample data, and expect to recreate them after a reset. Report schedules only run while the server is awake. Delta Desk remains local.
 
+If you host Delta Desk separately, set `VITE_TERMINAL_URL` to its HTTPS URL in the Research Desk Web Service and rebuild. The F&O paper terminal link in the sidebar will open that URL.
+
 ## Backup and restore
 
 The commands below cover the Research Desk market database, workspace databases, and optional Research Desk paper replay. Stop the app and worker first so the files represent the same point in time. Give each backup a new directory outside the live data directory.

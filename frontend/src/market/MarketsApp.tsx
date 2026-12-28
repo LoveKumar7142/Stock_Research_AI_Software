@@ -58,14 +58,18 @@ const links = [
   ["setup", "My setup", WalletCards],
   ["automation", "Automation setup", Settings2],
   ["sources", "Data sources", Database],
+  ["paper", "F&O paper terminal", Layers3],
 ] as const;
 const groups = [
   {
     label: "Markets",
-    pages: ["markets", "algorithms", "watchlist", "sources"],
+    pages: ["markets", "algorithms", "watchlist", "sources", "paper"],
   },
   { label: "Research", pages: ["ai", "agent", "library", "reports"] },
-  { label: "Workspace", pages: ["workspace", "setup", "automation"] },
+  {
+    label: "Workspace",
+    pages: ["workspace", "setup", "automation", "account"],
+  },
 ];
 const guestPages = new Set([
   "markets",
@@ -73,6 +77,7 @@ const guestPages = new Set([
   "sources",
   "agent",
   "setup",
+  "paper",
 ]);
 const route = () => window.location.hash.slice(1) || "markets";
 export function MarketsApp() {
@@ -125,6 +130,15 @@ export function MarketsApp() {
   const activeKey = stock ? "markets" : section;
   const active = links.find((i) => i[0] === activeKey) ?? links[1];
   const revision = version + (s?.revision ?? 0);
+  const terminalUrl =
+    import.meta.env.VITE_TERMINAL_URL ||
+    (["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)
+      ? "http://127.0.0.1:8100"
+      : "");
+  const requiresSignIn =
+    !user &&
+    (section === "admin" ||
+      links.some(([key]) => key === section && !guestPages.has(key)));
   return (
     <div className="frame marketWorkspace">
       {menu && (
@@ -152,12 +166,13 @@ export function MarketsApp() {
               <div className="navTitle">{label}</div>
               {pages
                 .map((page) => links.find(([key]) => key === page)!)
-                .filter(([key]) => user || guestPages.has(key))
                 .map(([key, title, Icon]) => (
                   <a
                     key={key}
                     className={"navItem " + (active[0] === key ? "active" : "")}
-                    href={"#" + key}
+                    href={
+                      key === "paper" && terminalUrl ? terminalUrl : "#" + key
+                    }
                     onClick={() => setMenu(false)}
                     aria-current={active[0] === key ? "page" : undefined}
                   >
@@ -180,16 +195,6 @@ export function MarketsApp() {
               )}
             </div>
           ))}
-          {["127.0.0.1", "localhost", "[::1]"].includes(location.hostname) && (
-            <a
-              className="navItem"
-              href={
-                import.meta.env.VITE_TERMINAL_URL || "http://127.0.0.1:8100"
-              }
-            >
-              <Layers3 size={18} /> F&amp;O paper terminal
-            </a>
-          )}
         </nav>
         <div className="sideBottom">
           <div className="account">
@@ -271,7 +276,32 @@ export function MarketsApp() {
               </button>
             </Notice>
           )}
-          {section === "workspace" ? (
+          {requiresSignIn ? (
+            <Empty>
+              <button className="primary" onClick={signIn}>
+                Sign in to open {active[1]}
+              </button>
+            </Empty>
+          ) : section === "paper" ? (
+            <section className="card">
+              <h1>F&amp;O paper terminal</h1>
+              {terminalUrl ? (
+                <a className="primary" href={terminalUrl}>
+                  Open Delta Desk
+                </a>
+              ) : (
+                <p>
+                  Delta Desk is available once a hosted terminal URL is
+                  configured.
+                </p>
+              )}
+              {s?.replay && (
+                <a className="secondary" href="/?workspace=replay">
+                  Open paper replay
+                </a>
+              )}
+            </section>
+          ) : section === "workspace" ? (
             <WorkspaceHome />
           ) : section === "library" ? (
             <DocumentLibrary />
