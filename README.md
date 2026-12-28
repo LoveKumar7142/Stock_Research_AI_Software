@@ -2,6 +2,8 @@
 
 **NSE stock research, explainable AI, and paper trading in a local workspace.**
 
+[Open the live Stock Intelligence demo](https://stock-research-ai-92mz.onrender.com/)
+
 Stock Intelligence combines authenticated personal workspaces, stock screens, document RAG, MCP-powered AI tools, and scheduled research reports. A separate F&O paper terminal supports simulated orders with its own account and ledger.
 
 The frontend uses **React and TypeScript**. The research backend uses **Node.js, Express, and SQLite**, with its entry point at [`backend/server.js`](backend/server.js).

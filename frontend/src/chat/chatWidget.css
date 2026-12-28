@@ -1,3 +1,6 @@
+.frame:has(.sidebar.mobileOpen) ~ .chatWidget {
+  display: none;
+}
 .chatLauncher {
   position: fixed;
   z-index: 22;

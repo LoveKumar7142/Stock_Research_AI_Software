@@ -88,6 +88,8 @@ try {
   await page.setViewportSize({ width: 1440, height: 950 });
   await page.getByRole("link", { name: "Watchlist", exact: true }).click();
   await page.getByRole("heading", { name: "Create your workspace" }).waitFor();
+  await page.getByRole("button", { name: "Open chatbot" }).click();
+  await page.getByRole("region", { name: "Chatbot" }).waitFor();
   await page.getByRole("link", { name: "Browse markets" }).click();
   await page.getByRole("heading", { name: "Market overview" }).waitFor();
   const chatLauncher = page.getByRole("button", { name: "Open chatbot" });
@@ -619,6 +621,9 @@ try {
   await other.close();
   await page.goto(origin + "/?workspace=replay");
   await page.getByRole("heading", { name: "Your research desk" }).waitFor();
+  await page.getByRole("button", { name: "Open chatbot" }).click();
+  await page.getByText("Volume counts traded shares.").waitFor();
+  await page.getByRole("button", { name: "Minimize chatbot" }).click();
   assert.equal(await page.locator(".shortlist tbody tr").count(), 5);
   const shots = process.env.DESK_SCREENSHOT_DIR;
   if (shots) {

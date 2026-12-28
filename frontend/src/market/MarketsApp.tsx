@@ -35,7 +35,6 @@ import { PaperTrading } from "./PaperTrading";
 import { AutomationSetup } from "../brokers/AutomationSetup";
 import { BrokerSetup } from "../brokers/BrokerSetup";
 import { AIResearch } from "./AIResearch";
-import { PublicChat } from "../chat/PublicChat";
 import { useAuth } from "../auth/Auth";
 import {
   WorkspaceHome,
@@ -365,9 +364,6 @@ export function MarketsApp() {
           </span>
           <span>National Stock Exchange of India · Daily research</span>
         </footer>
-      </div>
-      <div hidden={menu}>
-        <PublicChat />
       </div>
     </div>
   );

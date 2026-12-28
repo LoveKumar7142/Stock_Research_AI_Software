@@ -887,7 +887,7 @@ dd {
 }
 .toast {
   position: fixed;
-  z-index: 15;
+  z-index: 23;
   right: 20px;
   bottom: 20px;
   display: flex;
