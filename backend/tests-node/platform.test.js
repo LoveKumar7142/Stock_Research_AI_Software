@@ -171,9 +171,17 @@ test("public deployment requires the configured HTTPS proxy and issues secure se
     ).statusCode,
     403,
   );
+  const visitor = await send("market/auth/register", proxy, {
+    ...signup,
+    email: "visitor@example.test",
+  });
+  assert.equal(visitor.statusCode, 200);
   assert.equal(
-    (await send("market/auth/register", proxy, signup)).statusCode,
-    403,
+    ctx.platform.auth.db.get(
+      "SELECT role FROM users WHERE email=?",
+      "visitor@example.test",
+    ).role,
+    "user",
   );
   const registered = await send(
     "market/auth/register",
@@ -185,6 +193,13 @@ test("public deployment requires the configured HTTPS proxy and issues secure se
   );
   assert.equal(registered.statusCode, 200);
   assert.match(registered.headers["set-cookie"][0], /; Secure/);
+  assert.equal(
+    ctx.platform.auth.db.get(
+      "SELECT role FROM users WHERE email=?",
+      signup.email,
+    ).role,
+    "admin",
+  );
 });
 
 test("public chat answers guests without tools while agent operations require login", async (t) => {

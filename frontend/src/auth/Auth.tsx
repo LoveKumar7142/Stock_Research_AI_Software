@@ -23,6 +23,7 @@ type Session = {
   user: User | null;
   csrf: string | null;
   needs_setup?: boolean;
+  owner_setup_available?: boolean;
 };
 const Context = createContext<{
   user: User | null;
@@ -207,8 +208,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
                   : "Welcome back"}
           </h2>
           <p>
-            {session?.needs_setup
-              ? "The first local account becomes administrator and receives the existing saved workspace."
+            {mode === "register"
+              ? "Create an account for your own research workspace and paper trading practice."
               : "Sign in to continue your research."}
           </p>
           {!session && !error && <p role="status">Checking your session…</p>}
@@ -256,16 +257,23 @@ export function AuthGate({ children }: { children: ReactNode }) {
               </small>
             </label>
           )}
-          {mode === "register" && session?.needs_setup && (
-            <label>
-              Owner setup code <small>(if configured)</small>
-              <input
-                type="password"
-                autoComplete="off"
-                value={bootstrap}
-                onChange={(e) => setBootstrap(e.target.value)}
-              />
-            </label>
+          {mode === "register" && session?.owner_setup_available && (
+            <details
+              onToggle={(e) => {
+                if (!e.currentTarget.open) setBootstrap("");
+              }}
+            >
+              <summary>Set up the site administrator</summary>
+              <label>
+                Owner setup code
+                <input
+                  type="password"
+                  autoComplete="off"
+                  value={bootstrap}
+                  onChange={(e) => setBootstrap(e.target.value)}
+                />
+              </label>
+            </details>
           )}
           {error && (
             <div role="alert" className="platformError">

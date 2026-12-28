@@ -113,21 +113,26 @@ export class Auth {
     });
     return { user: publicUser(user), csrf };
   }
+  ownerSetupAvailable() {
+    return !this.db.get(
+      "SELECT 1 FROM platform_settings WHERE key='legacy_owner' UNION ALL SELECT 1 FROM users WHERE role='admin' LIMIT 1",
+    );
+  }
   async register(req, body, res) {
     this.rate("register:" + req.ip, 8);
     return this.bounded(async () => {
       const hash = await passwordHash(body.password);
       const user = this.db.transaction(() => {
-        const first = this.db.get("SELECT COUNT(*) AS n FROM users").n === 0;
-        if (first && process.env.DESK_BOOTSTRAP_TOKEN)
+        const bootstrapToken = process.env.DESK_BOOTSTRAP_TOKEN;
+        const setupAvailable = this.ownerSetupAvailable();
+        if (setupAvailable && bootstrapToken && body.bootstrap_token)
           requireThat(
-            constantEqual(
-              body.bootstrap_token,
-              process.env.DESK_BOOTSTRAP_TOKEN,
-            ),
+            constantEqual(body.bootstrap_token, bootstrapToken),
             403,
-            "The owner bootstrap code is required.",
+            "The owner setup code is incorrect.",
           );
+        const isOwner =
+          setupAvailable && (!bootstrapToken || !!body.bootstrap_token);
         requireThat(
           !this.db.get("SELECT id FROM users WHERE email=?", body.email),
           409,
@@ -137,7 +142,7 @@ export class Auth {
           id: randomUUID(),
           name: body.name,
           email: body.email,
-          role: first ? "admin" : "user",
+          role: isOwner ? "admin" : "user",
           password_hash: hash,
           active: 1,
           created_at: Date.now(),
@@ -152,7 +157,7 @@ export class Auth {
           row.active,
           row.created_at,
         );
-        if (first)
+        if (isOwner)
           this.db.run(
             "INSERT OR IGNORE INTO platform_settings VALUES('legacy_owner',?)",
             row.id,

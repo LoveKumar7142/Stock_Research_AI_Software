@@ -25,6 +25,8 @@ export function registerAuth(add, auth) {
       user: identity?.user || null,
       csrf: identity?.csrf || null,
       needs_setup: auth.db.get("SELECT COUNT(*) AS n FROM users").n === 0,
+      owner_setup_available:
+        Boolean(process.env.DESK_BOOTSTRAP_TOKEN) && auth.ownerSetupAvailable(),
     };
   });
   add(
