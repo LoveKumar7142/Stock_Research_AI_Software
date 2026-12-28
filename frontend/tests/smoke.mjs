@@ -73,6 +73,23 @@ try {
   page.on("pageerror", (e) => pageErrors.push(e.message));
   await page.goto(origin);
   await page.getByRole("heading", { name: "Market overview" }).waitFor();
+  await page.getByRole("link", { name: "Paper trading", exact: true }).click();
+  await page
+    .getByRole("heading", { name: "Paper trading", level: 1 })
+    .waitFor();
+  await page.getByRole("link", { name: "Open paper replay" }).waitFor();
+  await page.getByRole("link", { name: "Open Delta Desk" }).waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  );
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await page.getByRole("link", { name: "Watchlist", exact: true }).click();
+  await page.getByRole("heading", { name: "Create your workspace" }).waitFor();
+  await page.getByRole("link", { name: "Browse markets" }).click();
+  await page.getByRole("heading", { name: "Market overview" }).waitFor();
   const chatLauncher = page.getByRole("button", { name: "Open chatbot" });
   const initialChat = await chatLauncher.boundingBox();
   assert(initialChat);

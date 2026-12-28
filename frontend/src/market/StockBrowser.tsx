@@ -8,7 +8,7 @@ import {
   SlidersHorizontal,
   TrendingUp,
 } from "lucide-react";
-import { Empty, Notice } from "../ui";
+import { Empty, Notice, PageHeading } from "../ui";
 import {
   count,
   sessionDate,
@@ -113,27 +113,26 @@ export function StockBrowser({
   }, [data, page]);
   return (
     <>
-      <header className="marketHeading">
-        <div>
-          <div className="miniLabel">
-            {saved ? "PERSONAL LIST" : "EQUITY MARKETS"}
-          </div>
-          <h1>{saved ? "Your watchlist" : "Market overview"}</h1>
-          <p>
-            {saved
-              ? "Follow the companies you’ve selected."
-              : "Explore NSE stocks and open any company to examine its price history and signals."}
-          </p>
-        </div>
-        <div className="stockActions">
-          <a href="#automation" className="secondary">
-            Automation setup
-          </a>
-          <a href="#algorithms" className="primary">
-            <SlidersHorizontal size={16} /> Open screener
-          </a>
-        </div>
-      </header>
+      <PageHeading
+        title={saved ? "Your watchlist" : "Market overview"}
+        eyebrow={saved ? "PERSONAL LIST" : "EQUITY MARKETS"}
+        actions={
+          <>
+            <div className="stockActions">
+              <a href="#automation" className="secondary">
+                Automation setup
+              </a>
+              <a href="#algorithms" className="primary">
+                <SlidersHorizontal size={16} /> Open screener
+              </a>
+            </div>
+          </>
+        }
+      >
+        {saved
+          ? "Follow the companies you’ve selected."
+          : "Explore NSE stocks and open any company to examine its price history and signals."}
+      </PageHeading>
       {!saved && <Breadth s={s} />}
       <section className="card marketTable">
         <div className="tableIntro">

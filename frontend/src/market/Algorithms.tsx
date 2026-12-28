@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, BookOpen, Layers3, Search } from "lucide-react";
-import { Empty, Notice } from "../ui";
+import { Empty, Notice, PageHeading } from "../ui";
 import { Change, StockLink } from "./stock-actions";
 import { useAuth } from "../auth/Auth";
 import {
@@ -45,16 +45,9 @@ export function Algorithms({
   );
   return (
     <>
-      <header className="marketHeading">
-        <div>
-          <div className="miniLabel">STOCK RESEARCH</div>
-          <h1>Algorithms</h1>
-          <p>
-            Choose a signal or combine the library to shortlist up to five
-            stocks.
-          </p>
-        </div>
-      </header>
+      <PageHeading title="Algorithms" eyebrow={"STOCK RESEARCH"}>
+        Choose a signal or combine the library to shortlist up to five stocks.
+      </PageHeading>
       <section className="card scanSetup" ref={controls}>
         <div className="scanIntro">
           <div className="scanGlyph">

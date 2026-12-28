@@ -87,6 +87,40 @@
 }
 .marketHeading h1 {
   margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+.marketHeading > div:first-child {
+  min-width: 0;
+}
+.paperTradingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  max-width: 920px;
+}
+.marketWorkspace .workspaceEntry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 28px);
+  max-width: 560px;
+}
+.workspaceEntry > svg {
+  color: #254ee8;
+}
+.workspaceEntry h2,
+.workspaceEntry p {
+  margin: 0;
+}
+.workspaceEntry p,
+.workspaceEntry small {
+  color: var(--muted);
+}
+.workspaceEntry > a,
+.workspaceEntry > button,
+.workspaceEntry > small {
+  margin-top: auto;
 }
 .marketHeading p,
 .tableIntro small,

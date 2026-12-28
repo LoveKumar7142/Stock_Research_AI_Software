@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { api } from "../http";
 import { at } from "../format";
-import { Notice } from "../ui";
+import { Notice, PageHeading } from "../ui";
 import { useAuth } from "../auth/Auth";
 import {
   count,
@@ -80,16 +80,9 @@ export function MarketSources({
   }
   return (
     <>
-      <div className="marketHeading">
-        <div>
-          <div className="miniLabel">WORKSPACE</div>
-          <h1>Data sources</h1>
-          <p>
-            Manage the exchange directory and the daily history used by each
-            screen.
-          </p>
-        </div>
-      </div>
+      <PageHeading title="Data sources" eyebrow={"WORKSPACE"}>
+        Manage the exchange directory and the daily history used by each screen.
+      </PageHeading>
       <div className="sourceGrid">
         <section className="card panel">
           <div className="miniLabel">

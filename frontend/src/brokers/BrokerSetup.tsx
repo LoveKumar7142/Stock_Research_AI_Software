@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, Plus, WalletCards } from "lucide-react";
 import { sendMarket, sessionDate, useMarket } from "../market/api";
-import { Empty, Notice } from "../ui";
+import { Empty, Notice, PageHeading } from "../ui";
 import type { BrokerProfile } from "./accounts";
 import type { Directory } from "./accounts";
 import { brokersChanged } from "./accounts";
@@ -46,20 +46,20 @@ export function BrokerSetup({ isin = "" }: { isin?: string }) {
   const list = accounts.data;
   return (
     <>
-      <header className="marketHeading">
-        <div>
-          <h1>My setup</h1>
-          <p>
-            Manage your broker accounts and choose where a stock’s Buy button
-            opens.
-          </p>
-        </div>
-        {isin && (
-          <a className="secondary" href={"#stock/" + isin}>
-            Back to share <ArrowRight size={15} />
-          </a>
-        )}
-      </header>
+      <PageHeading
+        title="My setup"
+        actions={
+          <>
+            {isin && (
+              <a className="secondary" href={"#stock/" + isin}>
+                Back to share <ArrowRight size={15} />
+              </a>
+            )}
+          </>
+        }
+      >
+        Manage your broker accounts and choose where a stock’s Buy button opens.
+      </PageHeading>
       <section className="card panel brokerManager">
         <div className="setupTitle">
           <h2>My brokers</h2>

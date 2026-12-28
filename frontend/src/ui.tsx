@@ -83,3 +83,26 @@ export function Notice({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
+export function PageHeading({
+  eyebrow,
+  title,
+  children,
+  actions,
+}: {
+  eyebrow?: ReactNode;
+  title: string;
+  children?: ReactNode;
+  actions?: ReactNode;
+}) {
+  return (
+    <header className="marketHeading">
+      <div>
+        {eyebrow && <div className="miniLabel">{eyebrow}</div>}
+        <h1>{title}</h1>
+        {children && <p>{children}</p>}
+      </div>
+      {actions}
+    </header>
+  );
+}

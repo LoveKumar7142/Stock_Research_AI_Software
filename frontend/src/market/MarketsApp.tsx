@@ -6,6 +6,7 @@ import {
   Database,
   FlaskConical,
   Layers3,
+  LockKeyhole,
   Menu,
   PanelLeftClose,
   RefreshCw,
@@ -18,7 +19,7 @@ import {
   ShieldCheck,
   UserRound,
 } from "lucide-react";
-import { Empty, Notice } from "../ui";
+import { Empty, Notice, PageHeading } from "../ui";
 import {
   readMarket,
   sessionDate,
@@ -30,6 +31,7 @@ import { SingleStock } from "./SingleStock";
 import { StockBrowser } from "./StockBrowser";
 import { Algorithms } from "./Algorithms";
 import { MarketSources } from "./MarketSources";
+import { PaperTrading } from "./PaperTrading";
 import { AutomationSetup } from "../brokers/AutomationSetup";
 import { BrokerSetup } from "../brokers/BrokerSetup";
 import { AIResearch } from "./AIResearch";
@@ -58,7 +60,7 @@ const links = [
   ["setup", "My setup", WalletCards],
   ["automation", "Automation setup", Settings2],
   ["sources", "Data sources", Database],
-  ["paper", "F&O paper terminal", Layers3],
+  ["paper", "Paper trading", Layers3],
 ] as const;
 const groups = [
   {
@@ -170,9 +172,7 @@ export function MarketsApp() {
                   <a
                     key={key}
                     className={"navItem " + (active[0] === key ? "active" : "")}
-                    href={
-                      key === "paper" && terminalUrl ? terminalUrl : "#" + key
-                    }
+                    href={"#" + key}
                     onClick={() => setMenu(false)}
                     aria-current={active[0] === key ? "page" : undefined}
                   >
@@ -277,30 +277,26 @@ export function MarketsApp() {
             </Notice>
           )}
           {requiresSignIn ? (
-            <Empty>
-              <button className="primary" onClick={signIn}>
-                Sign in to open {active[1]}
-              </button>
-            </Empty>
-          ) : section === "paper" ? (
-            <section className="card">
-              <h1>F&amp;O paper terminal</h1>
-              {terminalUrl ? (
-                <a className="primary" href={terminalUrl}>
-                  Open Delta Desk
-                </a>
-              ) : (
+            <>
+              <PageHeading
+                title={section === "admin" ? "Administration" : active[1]}
+              />
+              <section className="card panel workspaceEntry">
+                <LockKeyhole size={22} aria-hidden="true" />
+                <h2>Sign in to continue</h2>
                 <p>
-                  Delta Desk is available once a hosted terminal URL is
-                  configured.
+                  Sign in or create an account to open your private workspace.
                 </p>
-              )}
-              {s?.replay && (
-                <a className="secondary" href="/?workspace=replay">
-                  Open paper replay
-                </a>
-              )}
-            </section>
+                <button className="primary" onClick={signIn}>
+                  Sign in
+                </button>
+              </section>
+            </>
+          ) : section === "paper" ? (
+            <PaperTrading
+              terminalUrl={terminalUrl}
+              replayAvailable={s?.replay}
+            />
           ) : section === "workspace" ? (
             <WorkspaceHome />
           ) : section === "library" ? (

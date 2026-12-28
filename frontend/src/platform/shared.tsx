@@ -9,23 +9,7 @@ export type Source = {
 
 export const date = (value: number) =>
   new Date(value).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
-export const Heading = ({
-  eyebrow,
-  title,
-  children,
-}: {
-  eyebrow: string;
-  title: string;
-  children?: React.ReactNode;
-}) => (
-  <header className="marketHeading">
-    <div>
-      <div className="miniLabel">{eyebrow}</div>
-      <h1>{title}</h1>
-      {children && <p>{children}</p>}
-    </div>
-  </header>
-);
+export { PageHeading as Heading } from "../ui";
 export function Sources({ items }: { items: Source[] }) {
   return (
     <div className="sourceList">

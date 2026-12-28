@@ -5,7 +5,7 @@ import {
   ChevronLeft,
   SlidersHorizontal,
 } from "lucide-react";
-import { Chart, Empty, Notice } from "../ui";
+import { Chart, Empty, Notice, PageHeading } from "../ui";
 import { StockBroker } from "../brokers/StockBroker";
 import { useAuth } from "../auth/Auth";
 import { api } from "../http";
@@ -60,31 +60,36 @@ export function SingleStock({
       <a className="backLink" href="#markets">
         <ChevronLeft size={15} /> Stock directory
       </a>
-      <div className="marketHeading">
-        <div>
-          <div className="miniLabel">
+      <PageHeading
+        title={x.symbol}
+        eyebrow={
+          <>
             NSE · {x.series} · {x.isin}
-          </div>
-          <h1>{x.symbol}</h1>
-          <p>{x.name}</p>
-        </div>
-        <div className="stockActions">
-          {user ? (
-            <StockBroker key={x.isin} stock={x} />
-          ) : (
-            <button className="secondary" onClick={signIn}>
-              Sign in to connect a broker
-            </button>
-          )}
-          <a
-            className="secondary"
-            href={"#ai?stock=" + encodeURIComponent(x.isin)}
-          >
-            AI se samjho
-          </a>
-          <SaveStock stock={x} onChange={onChange} />
-        </div>
-      </div>
+          </>
+        }
+        actions={
+          <>
+            <div className="stockActions">
+              {user ? (
+                <StockBroker key={x.isin} stock={x} />
+              ) : (
+                <button className="secondary" onClick={signIn}>
+                  Sign in to connect a broker
+                </button>
+              )}
+              <a
+                className="secondary"
+                href={"#ai?stock=" + encodeURIComponent(x.isin)}
+              >
+                AI se samjho
+              </a>
+              <SaveStock stock={x} onChange={onChange} />
+            </div>
+          </>
+        }
+      >
+        {x.name}
+      </PageHeading>
       <div className="stockSplit">
         <section className="card panel">
           <div className="miniLabel">LAST SESSION CLOSE</div>

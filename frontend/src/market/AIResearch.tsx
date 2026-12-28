@@ -8,7 +8,7 @@ import {
   type Stock,
   type StockList,
 } from "./api";
-import { Notice } from "../ui";
+import { Notice, PageHeading } from "../ui";
 
 const modes = [
   [
@@ -139,19 +139,24 @@ export function AIResearch({ initialIsin = "" }: { initialIsin?: string }) {
   }
   return (
     <div className="aiResearch">
-      <div className="marketHeading">
-        <div>
-          <div className="miniLabel">
+      <PageHeading
+        title="Your research assistant"
+        eyebrow={
+          <>
             <Sparkles size={15} /> AI RESEARCH
-          </div>
-          <h1>Your research assistant</h1>
-          <p>
-            Ask in Hindi, Hinglish or English. Answers use your market data and
-            supplied evidence.
-          </p>
-        </div>
-        <span className="eodTag">{config.data?.model || "Checking AI…"}</span>
-      </div>
+          </>
+        }
+        actions={
+          <>
+            <span className="eodTag">
+              {config.data?.model || "Checking AI…"}
+            </span>
+          </>
+        }
+      >
+        Ask in Hindi, Hinglish or English. Answers use your market data and
+        supplied evidence.
+      </PageHeading>
       {config.error && <Notice>{config.error}</Notice>}
       {config.data && !config.data.configured && (
         <Notice>

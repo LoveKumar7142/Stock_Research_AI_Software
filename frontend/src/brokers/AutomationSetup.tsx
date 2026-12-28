@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Play, Plus, Settings2, Trash2 } from "lucide-react";
-import { Empty, Notice } from "../ui";
+import { Empty, Notice, PageHeading } from "../ui";
 import { api } from "../http";
 import { BalanceConnection } from "./BalanceConnection";
 import { useBrokers } from "./accounts";
@@ -569,15 +569,10 @@ function Editor({ initial, catalog }: { initial: Setup; catalog: Catalog }) {
   }
   return (
     <>
-      <header className="marketHeading">
-        <div>
-          <h1>Automation setup</h1>
-          <p>
-            Choose your funds, stock picks and buy levels. Daily checks
-            calculate a plan while the server is running.
-          </p>
-        </div>
-      </header>
+      <PageHeading title="Automation setup">
+        Choose your funds, stock picks and buy levels. Daily checks calculate a
+        plan while the server is running.
+      </PageHeading>
       <div className="setupStatus">
         <Settings2 size={17} />
         <b>Plan checks {state.monitoring ? "running" : "paused"}</b>
