@@ -12,12 +12,12 @@ _Actual application screenshot using imported exchange data. The displayed sessi
 
 | At a glance           | Details                                            |
 | --------------------- | -------------------------------------------------- |
-| Runtime               | Node.js 22.13 or later, with npm                   |
+| Runtime               | Node.js 22 LTS (22.16+) with npm                   |
 | Research app          | http://127.0.0.1:8000                              |
 | API documentation     | http://127.0.0.1:8000/docs                         |
 | Optional F&O terminal | http://127.0.0.1:8100                              |
 | Configuration         | `backend/.env`, loaded automatically               |
-| Scope                 | Authenticated local research workspaces and simulated trading |
+| Scope                 | Guest market research, authenticated workspaces, and paper trading |
 
 ## Contents
 
@@ -25,6 +25,7 @@ _Actual application screenshot using imported exchange data. The displayed sessi
 - [Screenshots](#screenshots)
 - [Quick start](#quick-start)
 - [Configuration](#configuration)
+- [Hosting](#hosting)
 - [Architecture](#architecture)
 - [Data and calculations](#data-and-calculations)
 - [Commands](#commands)
@@ -38,7 +39,7 @@ _Actual application screenshot using imported exchange data. The displayed sessi
 
 ## Features
 
-**New platform features:** signup/login, private document libraries with cited chat, personal MCP access tokens, approval-controlled AI actions, scheduled reports, account usage, and an administrator dashboard. See the [platform guide](backend/PLATFORM.md) for ownership, authentication and configuration details.
+Browse Markets and use the floating chatbot as a guest. Sign in for private documents, MCP tools, broker settings, and scheduled reports. MCP tools can propose changes for your approval. See the [platform guide](backend/PLATFORM.md) for access and configuration.
 
 | Area               | What you can do                                                                                                                        |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -65,9 +66,7 @@ Ask questions in English, Hindi, or Hinglish:
 | News and results reader | Upload `.txt`/`.csv` or paste an announcement to review key numbers and concerns. |
 | Paper-trade coach       | Upload the paper terminal's exported trade CSV and review the recorded trades.    |
 
-The configured default model is `gpt-6.2-sol`. Change `DESK_AI_MODEL` to a compatible model available to your API account. The backend calculates indicators and rankings; AI explains selected evidence, which you can inspect in the interface.
-
-AI needs an OpenAI API key, internet access, and available API credits/billing. Imported market data and deterministic screens work without an AI key. Company news retrieval separately needs authorized Upstox access; supplied results text can be reviewed without that token.
+In free AI mode, the public chatbot can use five models across Groq and OpenRouter. Private research, RAG answers, and MCP use the three Groq routes. If generation is unavailable, Documents can still show matching passages and citations. Market screens calculate their rankings on the backend and work without an AI key. Optional live quotes and company news require separate market-data access. See the [free AI setup](backend/PLATFORM.md#free-ai-model-fallback).
 
 ## Screenshots
 
@@ -123,7 +122,7 @@ The stock-detail layout adapts to a narrow viewport while keeping the price char
 
 ### 1. Check prerequisites
 
-Install **Node.js 22.13 or later** with npm:
+Install **Node.js 22 LTS (22.16+)** with npm:
 
 ```powershell
 node --version
@@ -153,14 +152,15 @@ if (!(Test-Path backend/.env)) {
 }
 ```
 
-For AI, open `backend/.env` and fill in your own key:
+For free AI mode, add your provider keys to `backend/.env`:
 
 ```dotenv
-OPENAI_API_KEY=your-api-key
-DESK_AI_MODEL=gpt-6.2-sol
+DESK_AI_MODE=free
+GROQ_API_KEY=
+OPENROUTER_API_KEY=
 ```
 
-Keep real keys in the local `.env` file, which is ignored by Git. Do not put keys in frontend code or commit them. OpenAI API billing is separate from a ChatGPT subscription.
+Groq enables private and public AI. OpenRouter is optional and adds two public chatbot fallbacks. Use free-plan accounts and keep real keys in the ignored `.env` file or the host's backend secrets. For the optional OpenAI mode, set `DESK_AI_MODE=openai` and configure `OPENAI_API_KEY`.
 
 ### 4. Build and launch
 
@@ -222,8 +222,12 @@ The server reads `backend/.env` on startup, regardless of its launch directory. 
 | Variable              | Default                       | Purpose                                                                      |
 | --------------------- | ----------------------------- | ---------------------------------------------------------------------------- |
 | `PORT`                | `8000`                        | Research app/API port; `--port` overrides it.                                |
-| `OPENAI_API_KEY`      | Unset                         | Enables AI when the key and account access are valid.                        |
-| `DESK_AI_MODEL`       | `gpt-6.2-sol`                 | Model used by AI Research.                                                   |
+| `DESK_AI_MODE`       | `free` in the template      | Choose free providers or explicitly opt into OpenAI.                         |
+| `GROQ_API_KEY`       | Unset                         | Enables public and private AI in free mode.                                  |
+| `OPENROUTER_API_KEY` | Unset                         | Adds two free public-chat fallback models.                                   |
+| `OPENAI_API_KEY`      | Unset                         | Credential for the optional OpenAI mode.                                    |
+| `DESK_AI_MODEL`       | `gpt-6.2-sol`                 | Model selection for OpenAI mode.                                            |
+| `DESK_OLLAMA_EMBEDDINGS` | `0`                       | Set `1` for optional local Ollama embeddings in free mode.                  |
 | `DESK_AUTO_SYNC`      | `1`                           | Automatic refresh checks; set `0` for cached-data demos.                     |
 | `DESK_ENABLE_REPLAY`  | `0`                           | Set `1` to enable the isolated fictional research replay.                    |
 | `UPSTOX_MARKET_TOKEN` | Unset                         | Authorized news, read-only snapshots, and feed-worker access.                |
@@ -233,6 +237,12 @@ The server reads `backend/.env` on startup, regardless of its launch directory. 
 | `DESK_DB`             | `backend/var/paper.sqlite3`   | Optional fictional replay ledger path; use an absolute path when overriding. |
 
 Individual saved broker accounts can be verified through **My setup**. Tokens entered there stay in process memory until removal or restart.
+
+## Hosting
+
+The supported public Research Desk setup uses a VM with persistent storage and a Caddy HTTPS reverse proxy. Follow the [deployment and backup guide](backend/DEPLOYMENT.md). Delta Desk remains a separate local paper-trading terminal.
+
+Direct Render Web Service deployment still needs an adapter for Render's listener and proxy settings. Render Free's local filesystem is temporary, so use sample data if evaluating a hosted demo. [Render Free limits](https://render.com/docs/free)
 
 For an offline demo, set `DESK_AUTO_SYNC=0` and import reports in advance. Cached research remains available; AI still needs internet access.
 
@@ -422,7 +432,7 @@ For a fully offline demo, use cached reports with `DESK_AUTO_SYNC=0` and demonst
 | --------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `npm.ps1 cannot be loaded`              | Use `npm.cmd` in Windows PowerShell.                                                               |
 | Missing packages / `Cannot find module` | Run `npm.cmd run setup` from the root.                                                             |
-| SQLite module unavailable               | Check that Node is version 22.13 or later.                                                         |
+| SQLite module unavailable               | Use a recent Node.js 22 LTS release (22.16+).                                                         |
 | SQLite experimental warning             | Some supported Node releases print it; it is separate from an application error.                   |
 | Port 8000 already in use                | Stop the existing server or use `npm.cmd start -- --port 8001`.                                    |
 | UI bundle missing or stale              | Run `npm.cmd run build`, then refresh the browser.                                                 |
@@ -438,48 +448,33 @@ For a consistent database backup, stop its server and copy the database with any
 
 ## Project structure
 
-```text
+~~~text
 stock_research/
-├── package.json               # Root setup, start, build, and test commands
-├── README.md
-├── docs/screenshots/           # Actual UI screenshots and capture provenance
-├── backend/
-│   ├── server.js              # Research server entry point
-│   ├── PLATFORM.md            # Authentication, RAG, MCP, approvals and report jobs
-│   ├── .env.example           # Shareable configuration template
-│   ├── .env                   # Local configuration; ignored by Git
-│   ├── package.json
-│   ├── src/
-│   │   ├── app.js             # Express application and routes
-│   │   ├── config.js          # Environment loading, paths, and dates
-│   │   ├── database.js        # SQLite storage and schema compatibility
-│   │   ├── exchange.js        # Official report parsing and imports
-│   │   ├── market.js          # Directory, watchlists, and screens
-│   │   ├── indicators.js      # Twenty indicator calculations
-│   │   ├── ai.js              # Grounded AI tasks
-│   │   ├── brokers.js         # Accounts and share destinations
-│   │   ├── automation.js      # Budget previews and scheduled checks
-│   │   ├── news.js            # News evidence validation
-│   │   ├── feed.js            # Optional quote worker
-│   │   ├── provider.js        # Read-only intraday snapshots
-│   │   ├── replay.js          # Isolated paper ledger and commands
-│   │   ├── replay-market.js   # Fictional replay research
-│   │   └── data/              # Schemas, catalogs, and frozen fixtures
-│   ├── tests-node/            # Node backend tests
-│   └── var/                   # Local databases; ignored by Git
-├── frontend/
-│   ├── src/                   # React screens and API clients
-│   ├── tests/                 # Playwright browser suite
-│   └── dist/                  # Generated production bundle
-├── trading-terminal/          # Separate Node/TypeScript F&O paper app
-├── architecture/              # Proposed production architecture
-├── brd/                       # Business requirements and deliverables
-└── implementation/            # Implementation planning documents
-```
+|-- backend/
+|   |-- server.js                   HTTP listener
+|   |-- src/
+|   |   |-- app.js                  Express assembly
+|   |   |-- ai/, auth/, brokers/, market/
+|   |   |-- mcp/, rag/, replay/, reports/
+|   |   |-- platform/, infrastructure/, integrations/
+|   |   `-- routes/, middleware/, data/
+|   |-- scripts/                    Backup, recovery, and report worker
+|   `-- tests-node/                 API and service tests
+|-- frontend/
+|   |-- src/                        Market, broker, chat, platform, and replay UI
+|   `-- tests/                      Browser smoke tests
+|-- trading-terminal/
+|   |-- backend/src/                HTTP, market simulation, and paper trading
+|   `-- frontend/src/               Terminal UI and CSV replay
+|-- deploy/                         Caddy and Linux service templates
+`-- docs/screenshots/              UI gallery and capture instructions
+~~~
+
+See the [Research Desk backend map](backend/README.md#backend-layout) and [Delta Desk code map](trading-terminal/README.md#code-layout) for file-level details.
 
 ## Scope and further documentation
 
-The current release supports local research and simulations. Public multi-user hosting, live brokerage execution, reconciled corporate-action history, and validated predictive models are outside its scope. The `architecture/` documents describe a proposed production system separately from this local runtime.
+The current release supports local research and simulations, plus an opt-in public Research Desk beta. Live brokerage execution, reconciled corporate-action history, and validated predictive models are outside its scope. The `architecture/` documents describe a proposed production system separately from this local runtime.
 
 The quick AI results reader accepts text and CSV; the personal Documents library additionally extracts text from PDFs and supports cited RAG conversations. Scanned PDFs require OCR before upload. Review AI answers and scores against the displayed evidence and its date.
 
