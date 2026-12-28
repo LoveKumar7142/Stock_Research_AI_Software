@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { PROJECT } from "./src/infrastructure/environment.js";
 import { createApp } from "./src/app.js";
+import { deploymentConfig } from "./src/infrastructure/deployment.js";
 
 const args = process.argv.slice(2);
 let port = Number(process.env.PORT || 8000),
@@ -54,6 +55,7 @@ async function stop() {
   await context?.close();
 }
 try {
+  const deployment = deploymentConfig();
   if (await listening(port)) {
     console.error(
       `Port ${port} is already in use. Stop the old server with Ctrl+C, or run npm start -- --port ${port + 1}.`,
@@ -67,10 +69,11 @@ try {
     );
     await new Promise((resolve, reject) => {
       server.once("error", reject);
-      server.listen(port, "127.0.0.1", resolve);
+      server.listen(port, deployment.listenHost, resolve);
     });
-    console.log(`Stock Intelligence (Node.js) · http://127.0.0.1:${port}`);
-    console.log(`API docs · http://127.0.0.1:${port}/docs`);
+    const url = deployment.origin || `http://127.0.0.1:${port}`;
+    console.log(`Stock Intelligence (Node.js) · ${url}`);
+    console.log(`API docs · ${url}/docs`);
     console.log(
       `AI · ${context.ai.status().model} · ${context.ai.status().configured ? "configured" : "configure provider keys in backend/.env"}`,
     );
@@ -78,7 +81,7 @@ try {
       entry = path.join(terminalRoot, "backend", "dist", "server.js");
     if (
       terminalEnabled &&
-      process.env.DESK_DEPLOYMENT !== "public" &&
+      deployment.mode === "local" &&
       port === 8000 &&
       existsSync(entry) &&
       !(await listening(8100))

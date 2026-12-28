@@ -10,7 +10,7 @@ export function requestBoundary(config) {
     res.set("X-Request-Id", req.requestId);
     res.set("X-Content-Type-Options", "nosniff");
     if (req.path.startsWith("/api/")) res.set("Cache-Control", "no-store");
-    if (!loopback.has(req.socket.remoteAddress))
+    if (config.mode !== "render" && !loopback.has(req.socket.remoteAddress))
       return res.status(403).json({
         detail: "Only the local listener or reverse proxy can connect.",
       });
@@ -22,15 +22,17 @@ export function requestBoundary(config) {
         const client = req.get("x-forwarded-for")?.trim();
         if (
           req.get("host") !== new URL(config.origin).host ||
-          req.get("x-forwarded-proto") !== "https" ||
-          !client ||
-          !isIP(client)
+          (config.mode !== "render" &&
+            (req.get("x-forwarded-proto") !== "https" ||
+              !client ||
+              !isIP(client)))
         )
           return res
             .status(403)
             .json({ detail: "Use the configured HTTPS endpoint." });
         if (origin && origin !== config.origin)
           return res.status(403).json({ detail: "Untrusted request origin." });
+        req.deskOrigin = config.origin;
         res.set("Strict-Transport-Security", "max-age=31536000");
         res.set("Referrer-Policy", "same-origin");
         res.set("X-Frame-Options", "DENY");

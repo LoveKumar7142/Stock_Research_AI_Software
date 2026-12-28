@@ -26,7 +26,7 @@ export async function createApp(options = {}) {
   const deployment = deploymentConfig();
   if (deployment.origin && options.auth === false)
     throw new Error("Public deployment requires authentication.");
-  app.set("trust proxy", deployment.origin ? "loopback" : false);
+  app.set("trust proxy", deployment.mode === "public" ? "loopback" : false);
   app.use(requestBoundary(deployment));
 
   app.use(

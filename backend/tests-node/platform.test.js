@@ -15,6 +15,30 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { createApp } from "../src/app.js";
 import { seed } from "./helpers.js";
 import { nextDaily } from "../src/reports/schedule.js";
+import { deploymentConfig } from "../src/infrastructure/deployment.js";
+
+test("Render deployment binds to the public listener with the platform HTTPS origin", () => {
+  const env = {
+    DESK_DEPLOYMENT: "render",
+    RENDER: "true",
+    RENDER_EXTERNAL_URL: "https://research-demo.onrender.com",
+    DESK_COOKIE_SECURE: "1",
+    DESK_BOOTSTRAP_TOKEN: "test-only-sufficient-setup-code",
+  };
+  assert.deepEqual(deploymentConfig(env), {
+    mode: "render",
+    origin: env.RENDER_EXTERNAL_URL,
+    listenHost: "0.0.0.0",
+  });
+  assert.throws(() => deploymentConfig({ ...env, RENDER: undefined }));
+  assert.throws(() =>
+    deploymentConfig({
+      ...env,
+      RENDER_EXTERNAL_URL: "http://research-demo.onrender.com",
+    }),
+  );
+  assert.throws(() => deploymentConfig({ ...env, DESK_COOKIE_SECURE: "0" }));
+});
 
 const PASSWORD = "Research-demo-2026!";
 async function platform(t, options = {}) {

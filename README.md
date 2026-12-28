@@ -248,7 +248,7 @@ Individual saved broker accounts can be verified through **My setup**. Tokens en
 
 The supported public Research Desk setup uses a VM with persistent storage and a Caddy HTTPS reverse proxy. Follow the [deployment and backup guide](backend/DEPLOYMENT.md). Delta Desk remains a separate local paper-trading terminal.
 
-Direct Render Web Service deployment still needs an adapter for Render's listener and proxy settings. Render Free's local filesystem is temporary, so use sample data if evaluating a hosted demo. [Render Free limits](https://render.com/docs/free)
+For a hosted demo, deploy Research Desk as a Node Web Service using the [Render Free setup](backend/DEPLOYMENT.md#render-free-demo). Use sample data because Render Free's local filesystem is temporary. [Render Free limits](https://render.com/docs/free)
 
 For an offline demo, set `DESK_AUTO_SYNC=0` and import reports in advance. Cached research remains available; AI still needs internet access.
 

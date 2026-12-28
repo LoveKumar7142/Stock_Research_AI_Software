@@ -86,7 +86,10 @@ export function registerAdmin(add, { auth, db }) {
       );
       auth.audit(req.user.id, "admin.recovery_created", { user_id: id });
       return {
-        url: auth.resetLink(id, req.protocol + "://" + req.get("host")),
+        url: auth.resetLink(
+          id,
+          req.deskOrigin || req.protocol + "://" + req.get("host"),
+        ),
       };
     },
     z.strictObject({ password: z.string().min(1).max(128) }),

@@ -369,7 +369,7 @@ export class Auth {
     if (user && process.env.SMTP_URL && process.env.SMTP_FROM) {
       const url = this.resetLink(
         user.id,
-        req.protocol + "://" + req.get("host"),
+        req.deskOrigin || req.protocol + "://" + req.get("host"),
       );
       try {
         await nodemailer.createTransport(process.env.SMTP_URL).sendMail({

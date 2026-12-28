@@ -30,6 +30,24 @@ For one VM, leave the report worker inline or set `DESK_REPORT_WORKER=external` 
 
 Linux service templates are in [deploy](../deploy). They assume the code is at `/opt/stock-desk`, Node at `/usr/bin/node`, environment variables in `/etc/stock-desk/service.env`, and an existing `stockdesk` system account. Install and enable the web unit, and enable the reports unit only in external mode.
 
+## Render Free demo
+
+Create a Node Web Service on the Free instance type. Leave Root Directory blank. Build with `npm run setup && npm run build` and start with `npm start -- --no-terminal`. Leave Render's assigned `PORT` alone. Set these environment variables in the Web Service:
+
+```dotenv
+NODE_VERSION=22.23.1
+NPM_CONFIG_INCLUDE=dev
+DESK_DEPLOYMENT=render
+DESK_COOKIE_SECURE=1
+DESK_BOOTSTRAP_TOKEN=replace-with-a-unique-random-secret
+DESK_AI_MODE=free
+DESK_AUTO_SYNC=0
+```
+
+Add `GROQ_API_KEY` and optionally `OPENROUTER_API_KEY` as backend secrets. Render supplies `RENDER_EXTERNAL_URL` and terminates HTTPS. The app validates that host and origin. The public API's IP-based limits may be shared by visitors behind the same proxy address. Configure `/api/v1/system/health` as the optional health check path. Open the assigned URL to create the first administrator with the setup code, then import sample market data from Data sources.
+
+Render Free uses temporary disk storage and can sleep. Use demo accounts and sample data, and expect to recreate them after a reset. Report schedules only run while the server is awake. Delta Desk remains local.
+
 ## Backup and restore
 
 The commands below cover the Research Desk market database, workspace databases, and optional Research Desk paper replay. Stop the app and worker first so the files represent the same point in time. Give each backup a new directory outside the live data directory.
