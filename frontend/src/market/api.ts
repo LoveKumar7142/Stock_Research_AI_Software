@@ -116,22 +116,44 @@ export const sessionDate = (v: string | null) =>
 export const signed = (v: number | null) =>
   v === null ? "—" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
 
-export function useMarket<T>(path: string, version = 0) {
-  const [state, set] = useState<{ data: T | null; error: string; key: string }>(
-    { data: null, error: "", key: "" },
-  );
+export function useMarket<T>(
+  path: string,
+  version = 0,
+  keepDataOnRefresh = false,
+) {
+  const [state, set] = useState({
+    data: null as T | null,
+    error: "",
+    key: "",
+    path: "",
+  });
   const key = path + "@" + version;
   useEffect(() => {
     const controller = new AbortController();
     readMarket<T>(path, controller.signal)
-      .then((data) => set({ data, error: "", key }))
+      .then((data) => {
+        if (!controller.signal.aborted) set({ data, error: "", key, path });
+      })
       .catch((e) => {
         if (!controller.signal.aborted)
-          set({ data: null, error: e.message, key });
+          set((previous) => ({
+            data:
+              keepDataOnRefresh && previous.path === path
+                ? previous.data
+                : null,
+            error: e.message,
+            key,
+            path,
+          }));
       });
     return () => controller.abort();
-  }, [path, key]);
-  return state.key === key ? state : { data: null, error: "", key };
+  }, [path, key, keepDataOnRefresh]);
+  if (state.key === key) return state;
+  return {
+    data: keepDataOnRefresh && state.path === path ? state.data : null,
+    error: "",
+    key,
+  };
 }
 
 export type News = {

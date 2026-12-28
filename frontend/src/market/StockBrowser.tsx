@@ -102,7 +102,11 @@ export function StockBrowser({
     page: String(page),
     size: "25",
   });
-  const { data, error } = useMarket<StockList>("/stocks?" + params, version);
+  const { data, error } = useMarket<StockList>(
+    "/stocks?" + params,
+    version,
+    !saved,
+  );
   useEffect(() => {
     if (data && page > Math.max(1, Math.ceil(data.total / data.size)))
       setPage(Math.max(1, Math.ceil(data.total / data.size)));

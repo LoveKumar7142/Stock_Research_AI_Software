@@ -41,7 +41,7 @@ DESK_DEPLOYMENT=render
 DESK_COOKIE_SECURE=1
 DESK_BOOTSTRAP_TOKEN=replace-with-a-unique-random-secret
 DESK_AI_MODE=free
-DESK_AUTO_SYNC=0
+DESK_AUTO_SYNC=1
 ```
 
 Add `GROQ_API_KEY` and optionally `OPENROUTER_API_KEY` as backend secrets. Render supplies `RENDER_EXTERNAL_URL` and terminates HTTPS. The app validates that host and origin. The public API's IP-based limits may be shared by visitors behind the same proxy address. Configure `/api/v1/system/health` as the optional health check path. Open the assigned URL to create the first administrator with the setup code, then import sample market data from Data sources.
