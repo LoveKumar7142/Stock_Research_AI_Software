@@ -10,6 +10,31 @@ import { sendMarket } from "../market/api";
 import "./chatWidget.css";
 
 type Message = { role: "user" | "assistant"; content: string };
+type ChatSession = { messages: Message[]; question: string };
+const sessionKey = "stock-intelligence:public-chat";
+
+function readChatSession(): ChatSession {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(sessionKey) ?? "null");
+    if (
+      saved &&
+      typeof saved.question === "string" &&
+      Array.isArray(saved.messages) &&
+      saved.messages.every(
+        (message: Message | null) =>
+          message &&
+          (message.role === "user" || message.role === "assistant") &&
+          typeof message.content === "string",
+      )
+    ) {
+      return { messages: saved.messages, question: saved.question };
+    }
+  } catch {
+    // The widget can still run when browser storage is unavailable.
+  }
+  return { messages: [], question: "" };
+}
+
 type Point = { x: number; y: number };
 const size = 56;
 const inset = 12;
@@ -31,8 +56,7 @@ export function PublicChat() {
   const launcher = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [question, setQuestion] = useState("");
+  const [{ messages, question }, setChat] = useState(readChatSession);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const x = clamp(
@@ -82,6 +106,16 @@ export function PublicChat() {
   useEffect(() => {
     if (open) end.current?.scrollIntoView({ block: "nearest" });
   }, [open, messages, busy, error]);
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        sessionKey,
+        JSON.stringify({ messages, question }),
+      );
+    } catch {
+      // Keep the active conversation available in memory.
+    }
+  }, [messages, question]);
 
   function move(event: PointerEvent<HTMLButtonElement>) {
     const drag = gesture.current;
@@ -115,12 +149,14 @@ export function PublicChat() {
           content: message.content.slice(0, 4000),
         })),
       });
-      setMessages([
-        ...messages,
-        { role: "user", content },
-        { role: "assistant", content: answer },
-      ]);
-      setQuestion("");
+      setChat({
+        question: "",
+        messages: [
+          ...messages,
+          { role: "user", content },
+          { role: "assistant", content: answer },
+        ],
+      });
     } catch (error) {
       setError((error as Error).message);
     } finally {
@@ -211,7 +247,10 @@ export function PublicChat() {
               aria-label="Your question"
               placeholder="Ask me anything…"
               value={question}
-              onChange={(event) => setQuestion(event.target.value)}
+              onChange={(event) => {
+                const question = event.target.value;
+                setChat((chat) => ({ ...chat, question }));
+              }}
               readOnly={busy}
               required
               maxLength={2000}

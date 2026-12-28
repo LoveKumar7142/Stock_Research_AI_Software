@@ -114,6 +114,22 @@ try {
     "What is volume?",
   );
   await page.getByRole("button", { name: "Minimize chatbot" }).click();
+  await page.reload();
+  await chatLauncher.click();
+  assert.equal(
+    await page.getByRole("textbox", { name: "Your question" }).inputValue(),
+    "What is volume?",
+  );
+  await page.route("**/api/v1/market/chat", (route) =>
+    route.fulfill({ json: { answer: "Volume counts traded shares." } }),
+  );
+  await page.getByRole("button", { name: "Send message" }).click();
+  await page.getByText("Volume counts traded shares.").waitFor();
+  await page.reload();
+  await chatLauncher.click();
+  await page.getByText("Volume counts traded shares.").waitFor();
+  await page.unroute("**/api/v1/market/chat");
+  await page.getByRole("button", { name: "Minimize chatbot" }).click();
   await page.getByRole("link", { name: "MCP tools", exact: true }).click();
   await page
     .getByRole("heading", { name: "Create your workspace", exact: true })
