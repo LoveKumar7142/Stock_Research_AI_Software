@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { createApp } from "../src/app.js";
-import { ingest } from "../src/exchange.js";
+import { ingest } from "../src/market/exchange.js";
 
 export function report(day, slot, stocks = 7) {
   const rows = [
@@ -42,6 +42,7 @@ export async function setup(t, options = {}) {
     marketPath: ":memory:",
     replayPath: ":memory:",
     background: false,
+    auth: false,
     ...options,
   });
   const server = createServer(context.app);

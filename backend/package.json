@@ -7,16 +7,22 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "recover-account": "node scripts/recover-account.mjs",
+    "data": "node scripts/data.mjs",
+    "report-worker": "node scripts/report-worker.mjs",
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "feed": "node src/feed.js",
-    "test": "node --test --test-concurrency=1 tests-node/*.test.js"
+    "feed": "node src/integrations/upstox-feed.js",
+    "test": "node --import ./tests-node/test-env.js --test --test-concurrency=1 tests-node/*.test.js"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "csv-parse": "^6.1.0",
     "decimal.js": "^10.6.0",
     "express": "^5.1.0",
     "fflate": "^0.8.2",
+    "nodemailer": "^11.4.1",
+    "pdfjs-dist": "^6.5.438",
     "protobufjs": "^7.5.4",
     "swagger-ui-express": "^5.0.1",
     "ws": "^8.18.3",

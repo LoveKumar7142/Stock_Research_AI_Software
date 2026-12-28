@@ -1,5 +1,24 @@
 # Stock Intelligence
 
+## Personal AI platform
+
+Authentication is enabled by default. The first local signup becomes administrator and receives the existing saved workspace; later users have private watchlists, accounts, plans, document libraries, conversations, scheduled reports and replay ledgers. Shared market data remains in the market database. See [PLATFORM.md](PLATFORM.md) for signup, recovery, document RAG, MCP access tokens, action approval, report jobs and usage limits.
+
+The platform remains local to loopback. Its RAG store uses SQLite FTS5 and persisted optional OpenAI embeddings. It does not require a separate PostgreSQL or Redis service. Password-reset email is optional; local recovery is available with `npm.cmd --prefix backend run recover-account -- owner@example.com` from the project root.
+
+## Backend layout
+
+| Area | HTTP routes | Feature logic |
+| --- | --- | --- |
+| Public chatbot and AI research | [routes/chat.js](src/routes/chat.js) | [ai.js](src/ai/research.js), [free-ai.js](src/ai/fallback.js), [public-index.js](src/market/index-quotes.js) |
+| Document library and RAG | [routes/documents.js](src/routes/documents.js) | [rag.js](src/rag/service.js) owns workspace access and persistence. [rag/](src/rag) contains schemas, document parsing, ranking and embedding transport. |
+| MCP, tool calls and approvals | [routes/mcp.js](src/routes/mcp.js) | [tools.js](src/mcp/service.js) executes tools and manages proposals. [mcp/](src/mcp) contains tool definitions and the agent loop. |
+| Market, brokers and automation | [routes/market.js](src/routes/market.js), [routes/brokers.js](src/routes/brokers.js), [routes/automation.js](src/routes/automation.js) | [market.js](src/market/service.js), [brokers.js](src/brokers/service.js), [automation.js](src/brokers/automation.js) |
+| Reports and account administration | [routes/reports.js](src/routes/reports.js), [routes/account.js](src/routes/account.js), [routes/admin.js](src/routes/admin.js) | [reports/](src/reports) owns schedules, execution and report generation. [auth/service.js](src/auth/service.js) owns account operations. |
+| Research replay | [routes/replay.js](src/routes/replay.js) | [replay.js](src/replay/service.js) handles the ledger and command deduplication. |
+
+[server.js](server.js) starts the HTTP listener. [app.js](src/app.js) assembles services, middleware and routes. [platform/](src/platform) constructs authenticated services and provisions workspace storage. [middleware/access.js](src/middleware/access.js) assigns session and workspace context. [routes/router.js](src/routes/router.js) validates inputs and records OpenAPI metadata, while [routes/web.js](src/routes/web.js) serves the docs and built frontend. Shared configuration, errors and SQLite transactions live in [infrastructure/](src/infrastructure). External request handling lives in [integrations/](src/integrations).
+
 ## Run the Node.js app
 
 Use Node.js 22.13 or later. From the project root in PowerShell:
@@ -99,4 +118,4 @@ Save and check the plan to preview its cash allocation. The scheduler checks sav
 
 Run `npm.cmd test` from the project root or backend directory. API contracts are served at /docs. [Frontend and browser tests](../frontend/README.md) · [Optional paper rehearsal](REPLAY.md) · [Production architecture](../architecture/README.md)
 
-The default process binds to loopback. The implementation supports one local owner and one market server per database. Public multi-user hosting, model profitability validation and live brokerage order execution are outside this release. The existing paper ledger remains independent of market data. Back up SQLite using its backup API or a consistent shutdown snapshot including outstanding WAL files.
+The default process binds to loopback. Research accounts have separate private workspaces over shared market data; use one market server per database. Public hosting, model profitability validation and live brokerage execution are outside this release. The separate F&O terminal retains its own account system. Back up the market database and the workspace directory consistently after stopping the server, or use SQLite's backup API.

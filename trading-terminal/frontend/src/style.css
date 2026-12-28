@@ -623,6 +623,27 @@ th {
   font-size: 29px;
   margin-top: 7px;
 }
+.loginPassword {
+  position: relative;
+  display: block;
+}
+.loginPassword input {
+  width: 100%;
+  padding-inline-end: 46px;
+}
+.loginPassword button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
 .login .primary {
   width: 100%;
   margin-top: 12px;

@@ -5,6 +5,42 @@
 }
 .marketWorkspace .navItem {
   width: auto;
+  height: 36px;
+  gap: 9px;
+  padding-inline: 10px;
+  font-size: 13px;
+}
+.marketWorkspace .navItem svg {
+  flex-shrink: 0;
+}
+.marketWorkspace .sidebar > .brand {
+  flex: 0 0 62px;
+  font-size: 16px;
+}
+.marketWorkspace .sidebar > nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-bottom: 8px;
+}
+.marketWorkspace .marketNavGroup {
+  margin-bottom: 12px;
+}
+.marketWorkspace .navTitle {
+  margin: 8px 10px 4px;
+  text-transform: uppercase;
+}
+.marketWorkspace .sideBottom {
+  flex: 0 0 auto;
+  padding: 0 0 12px;
+}
+.marketWorkspace .sideBottom .account {
+  margin: 0;
+  padding-top: 10px;
+}
+.marketWorkspace .sideBottom .account b {
+  overflow-wrap: anywhere;
 }
 .marketWorkspace .active {
   font-weight: 660;

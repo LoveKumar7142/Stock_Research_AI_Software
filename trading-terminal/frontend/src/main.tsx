@@ -13,28 +13,22 @@ import {
   Layers3,
   SunMoon,
   ArrowUpRight,
+  Eye,
+  EyeOff,
+  History,
 } from "lucide-react";
-import {
-  Context,
-  store,
-  qc,
-  request,
-  useData,
-  sessionToken,
-  useStream,
-  sign,
-  pct,
-  sidebar,
-  theme,
-  Load,
-  type Session,
-  type Instrument,
-  type TicketInit,
-} from "./services";
-import { Trading } from "./Trading";
-import { Home, Watchlist, Chain, Details } from "./Markets";
-import { Orders, Portfolio } from "./Books";
-import { Settings } from "./Settings";
+import { Context } from "./desk/context";
+import { store, sidebar, theme } from "./desk/state";
+import { qc, request, useData, sessionToken } from "./desk/api";
+import { useStream } from "./desk/useStream";
+import { sign, pct } from "./desk/format";
+import { Load } from "./desk/ui";
+import { type Session, type Instrument, type TicketInit } from "./desk/models";
+import { Trading } from "./trading/Trading";
+import { Home, Watchlist, Chain, Details } from "./market/Markets";
+import { Orders, Portfolio } from "./trading/Books";
+import { Settings } from "./settings/Settings";
+import { ReplayPractice } from "./replay/ReplayPractice";
 import "./style.css";
 const tabs = [
   ["/", "Home", House],
@@ -115,6 +109,7 @@ function App() {
 function Login({ create, done }: { create: boolean; done: (s: Session) => void }) {
   const [login, L] = useState(""),
     [password, P] = useState(""),
+    [showPassword, setShowPassword] = useState(false),
     [err, E] = useState(""),
     [busy, B] = useState(false);
   return (
@@ -157,14 +152,24 @@ function Login({ create, done }: { create: boolean; done: (s: Session) => void }
           </label>
           <label>
             Password
-            <input
-              type="password"
-              autoComplete={create ? "new-password" : "current-password"}
-              minLength={12}
-              required
-              value={password}
-              onChange={(e) => P(e.target.value)}
-            />
+            <span className="loginPassword">
+              <input
+                type={showPassword ? "text" : "password"}
+                aria-label="Password"
+                autoComplete={create ? "new-password" : "current-password"}
+                minLength={12}
+                required
+                value={password}
+                onChange={(e) => P(e.target.value)}
+              />
+              <button
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                onClick={() => setShowPassword((visible) => !visible)}
+              >
+                {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+              </button>
+            </span>
           </label>
           {create && <small>Use at least 12 characters.</small>}
           {err && (
@@ -214,10 +219,16 @@ function Terminal({ session, logout }: { session: Session; logout: () => void })
         </NavLink>
       ))}
       {!mobile && (
-        <NavLink to="/chain" title="Option chain">
-          <Layers3 size={18} />
-          <span>Option chain</span>
-        </NavLink>
+        <>
+          <NavLink to="/chain" title="Option chain">
+            <Layers3 size={18} />
+            <span>Option chain</span>
+          </NavLink>
+          <NavLink to="/replay" title="Market replay">
+            <History size={18} />
+            <span>Market replay</span>
+          </NavLink>
+        </>
       )}
     </nav>
   );
@@ -244,7 +255,7 @@ function Terminal({ session, logout }: { session: Session; logout: () => void })
             >
               <Menu size={19} />
             </button>
-            <div className="indices">
+            {location.pathname === "/replay" ? <strong>Historical practice</strong> : <div className="indices">
               {["NIFTY", "BANKNIFTY", "SENSEX"].map((id) => {
                 const i = instruments.find((x) => x.id === id);
                 return i ? (
@@ -261,14 +272,14 @@ function Terminal({ session, logout }: { session: Session; logout: () => void })
                   <small key={id}>{id}</small>
                 );
               })}
-            </div>
+            </div>}
             <button className="icon" aria-label="Change theme" onClick={() => dispatch(theme())}>
               <SunMoon size={18} />
             </button>
           </header>
           <div className="marketStatus">
             <b>Paper mode</b>
-            <span>Simulation session</span>
+            <span>{location.pathname === "/replay" ? "CSV replay session" : "Simulation session"}</span>
             <span className={online ? "up" : "down"}>{online ? "● Connected" : "○ Disconnected"}</span>
             <LinkChain />
           </div>
@@ -283,6 +294,7 @@ function Terminal({ session, logout }: { session: Session; logout: () => void })
                 <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/more" element={<Settings />} />
                 <Route path="/chain" element={<Chain />} />
+                <Route path="/replay" element={<ReplayPractice />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             )}

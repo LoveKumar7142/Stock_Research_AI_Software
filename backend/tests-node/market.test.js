@@ -6,11 +6,11 @@ import path from "node:path";
 import { zipSync, strToU8 } from "fflate";
 import { DatabaseSync } from "node:sqlite";
 import { setup, seed, report } from "./helpers.js";
-import { RULES, measure, percentiles } from "../src/indicators.js";
-import { ingest, price } from "../src/exchange.js";
-import { marketDatabase } from "../src/database.js";
-import { continuous } from "../src/market.js";
-import { stockPage, matchesPage } from "../src/brokers.js";
+import { RULES, measure, percentiles } from "../src/market/indicators.js";
+import { ingest, price } from "../src/market/exchange.js";
+import { marketDatabase } from "../src/market/repository.js";
+import { continuous } from "../src/market/service.js";
+import { stockPage, matchesPage } from "../src/brokers/stock-links.js";
 
 test("all twenty calculations match the original Python reference", () => {
   const reference = JSON.parse(

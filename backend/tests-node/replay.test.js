@@ -5,17 +5,17 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { setup } from "./helpers.js";
-import * as m from "../src/replay-market.js";
+import * as m from "../src/replay/market.js";
 import {
   Profile,
   Risk,
   Replay,
   exitTrigger,
   START_CASH,
-} from "../src/replay.js";
-import { Wire, decode } from "../src/feed.js";
-import { articles, reviewNews } from "../src/news.js";
-import { readCandles } from "../src/provider.js";
+} from "../src/replay/service.js";
+import { Wire, decode } from "../src/integrations/upstox-feed.js";
+import { articles, reviewNews } from "../src/market/news.js";
+import { readCandles } from "../src/integrations/upstox-snapshot.js";
 
 const comparable = (value) => JSON.parse(JSON.stringify(value));
 test("frozen replay, research report and outlook preserve original Python results", () => {

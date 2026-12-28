@@ -1,10 +1,10 @@
-import "./src/config.js";
+import "./src/infrastructure/environment.js";
 import { createServer } from "node:http";
 import { createConnection } from "node:net";
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { PROJECT } from "./src/config.js";
+import { PROJECT } from "./src/infrastructure/environment.js";
 import { createApp } from "./src/app.js";
 
 const args = process.argv.slice(2);
@@ -43,8 +43,13 @@ async function stop() {
   stopping = true;
   terminal?.kill();
   if (server?.listening) {
-    server.closeAllConnections();
-    await new Promise((resolve) => server.close(resolve));
+    const force = setTimeout(() => server.closeAllConnections(), 95000);
+    force.unref();
+    try {
+      await new Promise((resolve) => server.close(resolve));
+    } finally {
+      clearTimeout(force);
+    }
   }
   await context?.close();
 }
@@ -56,7 +61,10 @@ try {
     process.exitCode = 1;
   } else {
     context = await createApp();
-    server = createServer(context.app);
+    server = createServer(
+      { headersTimeout: 15000, requestTimeout: 60000 },
+      context.app,
+    );
     await new Promise((resolve, reject) => {
       server.once("error", reject);
       server.listen(port, "127.0.0.1", resolve);
@@ -64,12 +72,13 @@ try {
     console.log(`Stock Intelligence (Node.js) · http://127.0.0.1:${port}`);
     console.log(`API docs · http://127.0.0.1:${port}/docs`);
     console.log(
-      `AI · ${context.ai.status().model} · ${context.ai.status().configured ? "configured" : "add OPENAI_API_KEY to backend/.env"}`,
+      `AI · ${context.ai.status().model} · ${context.ai.status().configured ? "configured" : "configure provider keys in backend/.env"}`,
     );
     const terminalRoot = path.join(PROJECT, "trading-terminal"),
       entry = path.join(terminalRoot, "backend", "dist", "server.js");
     if (
       terminalEnabled &&
+      process.env.DESK_DEPLOYMENT !== "public" &&
       port === 8000 &&
       existsSync(entry) &&
       !(await listening(8100))
@@ -96,10 +105,12 @@ try {
       }),
     );
   }
-} catch {
+} catch (error) {
   console.error(
     "Server could not start. Check Node 22.13+, backend/.env, the database path and port.",
   );
+  if (/^DESK_|^Public deployment/.test(error.message))
+    console.error(error.message);
   await stop();
   process.exitCode = 1;
 }

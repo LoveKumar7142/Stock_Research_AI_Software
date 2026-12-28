@@ -1,0 +1,23 @@
+[Unit]
+Description=Stock Intelligence report worker
+After=stock-desk.service
+Requires=stock-desk.service
+
+[Service]
+User=stockdesk
+Group=stockdesk
+WorkingDirectory=/opt/stock-desk
+EnvironmentFile=/etc/stock-desk/service.env
+ExecStart=/usr/bin/node /opt/stock-desk/backend/scripts/report-worker.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=110
+StateDirectory=stock-desk
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

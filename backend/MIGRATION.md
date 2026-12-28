@@ -7,15 +7,15 @@ There is no Python subprocess, HTTP proxy to Python, virtualenv or Python packag
 | Module | Responsibility |
 | --- | --- |
 | `server.js` | CLI, loopback listener, shutdown and optional F&O terminal launch |
-| `src/app.js`, `src/http.js` | Express routes, validation, local request protection and OpenAPI docs |
-| `src/config.js` | Automatically load backend/.env, paths, dates and compatible rounding |
-| `src/database.js` | Built-in SQLite driver, transactions and existing-schema migration |
-| `src/exchange.js`, `src/market.js` | Official CSV/ZIP import, refresh jobs, search, watchlists and ranking |
-| `src/indicators.js` | Twenty daily indicators and tie-aware percentiles |
-| `src/brokers.js`, `src/automation.js` | Saved accounts, verified share handoffs, read-only funds and daily checks |
-| `src/ai.js`, `src/news.js` | Six grounded AI research tasks and news evidence |
-| `src/replay.js`, `src/replay-market.js` | Isolated fictional replay, reports, paper ledger and deterministic risk gates |
-| `src/feed.js`, `src/provider.js` | Read-only Upstox LTPC worker and completed-bar snapshots |
+| `src/app.js`, `src/routes/`, `src/middleware/` | Express routes, validation, local request protection and OpenAPI docs |
+| `src/infrastructure/environment.js` | Automatically load backend/.env and resolve application paths |
+| `src/infrastructure/sqlite.js`, `src/market/repository.js` | Built-in SQLite driver, transactions and existing-schema migration |
+| `src/market/exchange.js`, `src/market/service.js` | Official CSV/ZIP import, refresh jobs, search, watchlists and ranking |
+| `src/market/indicators.js` | Twenty daily indicators and tie-aware percentiles |
+| `src/brokers/service.js`, `src/brokers/automation.js` | Saved accounts, verified share handoffs, read-only funds and daily checks |
+| `src/ai/research.js`, `src/market/news.js` | Six grounded AI research tasks and news evidence |
+| `src/replay/service.js`, `src/replay/market.js` | Isolated fictional replay, reports, paper ledger and deterministic risk gates |
+| `src/integrations/upstox-feed.js`, `src/integrations/upstox-snapshot.js` | Read-only Upstox LTPC worker and completed-bar snapshots |
 
 The `/api/v1/market/*` and enabled replay contracts retain their paths and response fields. The health
 endpoint additionally reports `runtime: "nodejs"`. OpenAPI remains available at `/openapi.json` and `/docs`.

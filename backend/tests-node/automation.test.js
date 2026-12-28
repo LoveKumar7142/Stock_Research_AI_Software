@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { setup, seed } from "./helpers.js";
-import { Plan, SavePlan } from "../src/automation.js";
+import { Plan, SavePlan } from "../src/brokers/automation-schemas.js";
 
 const plan = () =>
   Plan.parse({

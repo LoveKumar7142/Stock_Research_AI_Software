@@ -3,6 +3,7 @@
   "version": "0.3.0",
   "private": true,
   "scripts": {
+    "docs:screenshots": "npm --prefix frontend run docs:screenshots",
     "setup": "npm --prefix backend ci && npm --prefix frontend ci",
     "start": "node backend/server.js",
     "dev": "node --watch backend/server.js",

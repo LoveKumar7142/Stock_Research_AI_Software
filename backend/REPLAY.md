@@ -64,12 +64,12 @@ The feed process obtains a signed WebSocket URL and subscribes to LTPC for the w
 | File | Responsibility |
 | --- | --- |
 | src/app.js | Express routes, local access checks and OpenAPI |
-| src/replay.js | Validated settings, idempotent commands, ledger, orders and replay scheduling |
-| src/replay-market.js | Frozen fictional bars, filings, news, market breadth and research reports |
-| src/database.js | Durable SQLite transactions and schema compatibility |
-| src/provider.js | Read-only watchlist snapshots |
-| src/news.js | Linked news validation and review |
-| src/feed.js | Independent streaming quote process and freshness |
+| src/replay/service.js | Validated settings, idempotent commands, ledger, orders and replay scheduling |
+| src/replay/market.js | Frozen fictional bars, filings, news, market breadth and research reports |
+| src/infrastructure/sqlite.js | Durable SQLite transactions |
+| src/integrations/upstox-snapshot.js | Read-only watchlist snapshots |
+| src/market/news.js | Linked news validation and review |
+| src/integrations/upstox-feed.js | Independent streaming quote process and freshness |
 | server.js | Local Node.js API and compiled frontend entry point |
 
 Run `npm.cmd test` from the project root or backend directory. Tests isolate their account databases and compare the Node calculations against original Python references. Broker adapter tests use provider-shaped fixtures. Browser tests are documented in the [frontend guide](../frontend/README.md).

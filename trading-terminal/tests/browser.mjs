@@ -89,6 +89,28 @@ try {
       .getByRole("navigation", { name: "Desktop navigation" })
       .getByRole("link", { name, exact: true })
       .click();
+  await nav("Market replay");
+  await page.getByLabel("Candle CSV").setInputFiles({
+    name: "practice.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      "timestamp,open,high,low,close,volume\n" +
+      "2026-12-24 09:15,100,102,99,101,250\n" +
+      "2026-12-24 09:16,105,108,104,107,320\n" +
+      "2026-12-24 09:17,110,112,109,111,340\n",
+    ),
+  });
+  await page.getByLabel("Start time (IST)").fill("09:16");
+  await page.getByRole("button", { name: "Load replay" }).click();
+  await page.getByText(/Next candle: 09:16 IST.*Last close: ₹101/).waitFor();
+  await page.getByRole("button", { name: "Buy", exact: true }).click();
+  await page.getByText(/Pending: Buy 1 units/).waitFor();
+  await page.getByRole("button", { name: "Next candle" }).click();
+  await page.getByRole("row").filter({ hasText: /09:16.*Buy.*₹105/ }).waitFor();
+  await page.getByRole("button", { name: "Sell", exact: true }).click();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("row").filter({ hasText: /09:17.*Sell.*₹110/ }).waitFor();
+  await page.getByText(/End of uploaded session/).waitFor();
   await nav("More");
   await page.getByRole("button", { name: "Log out", exact: true }).click();
   await page.getByLabel("Username").fill(user);

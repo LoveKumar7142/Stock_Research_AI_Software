@@ -2,6 +2,8 @@
 
 Version 1.0, 8 December 2026. Status: proposed architecture for implementation, not a deployed or certified production system.
 
+This proposal describes a future architecture. For the current Node.js and React code, see the [Research Desk backend layout](../backend/README.md#backend-layout) and [Delta Desk code layout](../trading-terminal/README.md#code-layout).
+
 Business baseline: [BRD v1](../brd/deliverables/Personal_Stock_Intelligence_BRD_v1.md). The intended operator is one person trading their own account. India/NSE/BSE, cash equities and long-only execution are provisional assumptions. Broker, capital, hosting budget and first trading horizon remain unconfirmed.
 
 ## 1. Architecture decision

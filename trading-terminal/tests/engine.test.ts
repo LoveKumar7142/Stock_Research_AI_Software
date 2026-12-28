@@ -1,6 +1,6 @@
 import { beforeAll, afterAll, beforeEach, describe, it, expect } from "vitest";
-import { initDb, closeDb, transaction, uuid, type Tx } from "../backend/src/db";
-import { candles, seed, updateMarket } from "../backend/src/market";
+import { initDb, closeDb, transaction, uuid, type Tx } from "../backend/src/infrastructure/database";
+import { candles, seed, updateMarket } from "../backend/src/market/simulation";
 import {
   account,
   createAccount,
@@ -13,10 +13,10 @@ import {
   positions,
   ticket,
   type Ticket,
-} from "../backend/src/engine";
-import { D, charge, defaultFees } from "../backend/src/money";
-import { dashboard, calculator } from "../backend/src/reports";
-import { PaperBrokerAdapter, KotakNeoBrokerAdapter, selectBroker } from "../backend/src/brokers";
+} from "../backend/src/trading/engine";
+import { D, charge, defaultFees } from "../backend/src/trading/money";
+import { dashboard, calculator } from "../backend/src/trading/reports";
+import { PaperBrokerAdapter, KotakNeoBrokerAdapter, selectBroker } from "../backend/src/trading/brokers";
 let owner = "",
   option = "";
 const broker = new PaperBrokerAdapter();

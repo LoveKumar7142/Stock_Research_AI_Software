@@ -1,0 +1,77 @@
+{
+  "captured_at": "2026-12-25T06:26:30.310Z",
+  "source": "Public market tables from locally imported NSE reports",
+  "isolated_demo": true,
+  "coverage": {
+    "sessions": 60,
+    "first_session": "2026-09-29",
+    "latest_session": "2026-12-24"
+  },
+  "featured_symbol": "RELIANCE",
+  "watchlist": [
+    "RELIANCE",
+    "INFY",
+    "TCS",
+    "HDFCBANK",
+    "ITC"
+  ],
+  "ai_responses_generated": false,
+  "screenshots": [
+    {
+      "file": "markets.png",
+      "title": "Markets overview and equity directory",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "stock-detail.png",
+      "title": "Daily history and rate-of-change analysis",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "algorithms.png",
+      "title": "Market-wide technical screener and ranked shortlist",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "watchlist.png",
+      "title": "Saved stocks in the isolated documentation watchlist",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "ai-research.png",
+      "title": "AI task selection and stock question interface before a request",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "automation.png",
+      "title": "Example paper-funded allocation and checked entry levels",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "mobile-stock.png",
+      "title": "Responsive stock detail on a mobile viewport",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ]
+}

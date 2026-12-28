@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { setup, seed } from "./helpers.js";
-import { ResearchRequest, FinderPlan, tradeSummary } from "../src/ai.js";
+import { ResearchRequest, FinderPlan, tradeSummary } from "../src/ai/research.js";
 
 function env(t, values) {
   const previous = Object.fromEntries(

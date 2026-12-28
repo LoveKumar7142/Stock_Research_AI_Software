@@ -33,4 +33,4 @@ Open http://127.0.0.1:5173. Vite proxies API requests to the local backend. To r
 
 Run `npm.cmd run build` for TypeScript checks and the deployable bundle. With the backend dependencies installed, run `npx.cmd playwright install chromium` once if needed, then `npm.cmd run test:smoke`. The test starts a temporary backend on a free loopback port, uses a new fictional account and checks desktop and mobile interactions. It removes its test ledger when it exits. The optional `DESK_SCREENSHOT_DIR` environment variable saves the two tested layouts.
 
-Page components are in `src/Research.tsx`, `src/Operations.tsx` and `src/App.tsx`. Shared charts and shortlist controls are in `src/ui.tsx`. Contracts and money formatting are in `src/api.ts`.
+Replay pages, widgets and contracts live in [src/replay](src/replay). Shared charts are in [src/ui.tsx](src/ui.tsx), and currency display lives in [src/format.ts](src/format.ts).

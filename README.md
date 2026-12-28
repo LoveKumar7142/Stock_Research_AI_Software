@@ -2,9 +2,13 @@
 
 **NSE stock research, explainable AI, and paper trading in a local workspace.**
 
-Stock Intelligence combines stock search, watchlists, technical screens, AI explanations, and cash-allocation previews. A separate F&O paper terminal supports simulated orders with its own account and ledger.
+Stock Intelligence combines authenticated personal workspaces, stock screens, document RAG, MCP-powered AI tools, and scheduled research reports. A separate F&O paper terminal supports simulated orders with its own account and ledger.
 
 The frontend uses **React and TypeScript**. The research backend uses **Node.js, Express, and SQLite**, with its entry point at [`backend/server.js`](backend/server.js).
+
+![Stock Intelligence desktop market overview showing market breadth, the NSE stock directory, and research navigation](docs/screenshots/markets.png)
+
+_Actual application screenshot using imported exchange data. The displayed session date identifies the available data; this is not a live quote feed._
 
 | At a glance           | Details                                            |
 | --------------------- | -------------------------------------------------- |
@@ -13,11 +17,12 @@ The frontend uses **React and TypeScript**. The research backend uses **Node.js,
 | API documentation     | http://127.0.0.1:8000/docs                         |
 | Optional F&O terminal | http://127.0.0.1:8100                              |
 | Configuration         | `backend/.env`, loaded automatically               |
-| Scope                 | Local, single-owner research and simulated trading |
+| Scope                 | Authenticated local research workspaces and simulated trading |
 
 ## Contents
 
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Quick start](#quick-start)
 - [Configuration](#configuration)
 - [Architecture](#architecture)
@@ -32,6 +37,8 @@ The frontend uses **React and TypeScript**. The research backend uses **Node.js,
 - [Scope and further documentation](#scope-and-further-documentation)
 
 ## Features
+
+**New platform features:** signup/login, private document libraries with cited chat, personal MCP access tokens, approval-controlled AI actions, scheduled reports, account usage, and an administrator dashboard. See the [platform guide](backend/PLATFORM.md) for ownership, authentication and configuration details.
 
 | Area               | What you can do                                                                                                                        |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -61,6 +68,56 @@ Ask questions in English, Hindi, or Hinglish:
 The configured default model is `gpt-6.2-sol`. Change `DESK_AI_MODEL` to a compatible model available to your API account. The backend calculates indicators and rankings; AI explains selected evidence, which you can inspect in the interface.
 
 AI needs an OpenAI API key, internet access, and available API credits/billing. Imported market data and deterministic screens work without an AI key. Company news retrieval separately needs authorized Upstox access; supplied results text can be reviewed without that token.
+
+## Screenshots
+
+These screens were captured from the running application in an isolated documentation workspace. The watchlist and paper budget are examples; personal accounts and API keys are excluded. Market prices come from imported reports and carry their displayed session dates.
+
+### Stock research
+
+Open a company to inspect its daily closing-price chart, OHLCV values, and a selected algorithm's result. **AI se samjho** opens the research assistant with that stock selected.
+
+![Stock detail with daily price history, rate-of-change analysis, and a signal breakdown](docs/screenshots/stock-detail.png)
+
+### Technical screener
+
+Choose an algorithm, stock universe, and price bounds to calculate a ranked shortlist. The example shows a rate-of-change screen with relative scores.
+
+![Technical screener displaying algorithm controls and a ranked stock shortlist](docs/screenshots/algorithms.png)
+
+### Saved watchlist
+
+Keep selected stocks together and revisit their prices, volume, and daily changes. The same saved list can be used as a screening universe.
+
+<details>
+<summary>View the watchlist screen</summary>
+
+![Example watchlist with saved NSE stocks and their latest imported session values](docs/screenshots/watchlist.png)
+
+</details>
+
+### AI Research workspace
+
+Switch between six research tasks, select stocks, and ask a question in English, Hindi, or Hinglish. This screenshot shows the interface before a model request; generated answers require configured API access.
+
+![AI Research task selector, selected stock, and question form before submitting a request](docs/screenshots/ai-research.png)
+
+### Paper budget and entry planning
+
+Preview how a paper-funded budget covers staggered entry quantities and their calculated stop/target levels. **Latest plan check** displays the resulting allocation; the check does not submit orders.
+
+<details>
+<summary>View the complete allocation-planning screen</summary>
+
+![Paper-funded allocation form with an example budget, staggered buy levels, and the latest plan-check report](docs/screenshots/automation.png)
+
+</details>
+
+### Mobile layout
+
+The stock-detail layout adapts to a narrow viewport while keeping the price chart and research controls accessible.
+
+<img src="docs/screenshots/mobile-stock.png" alt="Stock Intelligence stock-detail screen at a mobile viewport width" width="320">
 
 ## Quick start
 
@@ -114,6 +171,8 @@ npm.cmd start
 
 Open **http://127.0.0.1:8000**. Stop with **Ctrl+C**.
 
+Markets, stock charts and public screens are available to guests. Choose **Sign in** or open a private feature such as **My setup** or **AI tools** to create your account. The first local account becomes administrator and receives the existing saved workspace. Later accounts receive separate watchlists, documents, conversations, plans and report history. Passwords require at least 12 characters.
+
 After the initial setup, normal launches only need:
 
 ```powershell
@@ -155,6 +214,8 @@ npm.cmd --prefix trading-terminal start
 Create the terminal's local owner account on first launch. Its simulated prices, account, and ledger are separate from research data. See the [terminal guide](trading-terminal/README.md).
 
 ## Configuration
+
+Authentication is enabled by default. For a public Research Desk beta on a VM with persistent storage, follow the [HTTPS deployment and backup guide](backend/DEPLOYMENT.md). Optional password-reset email uses `SMTP_URL` and `SMTP_FROM`. The [platform guide](backend/PLATFORM.md) explains local recovery and administrator-issued links.
 
 The server reads `backend/.env` on startup, regardless of its launch directory. Existing shell variables take priority. Restart after editing the file.
 
@@ -219,19 +280,20 @@ The API owns calculations, validation, persistence, and plan evaluation. AI rece
 
 Run from the project root unless noted otherwise:
 
-| Command                                  | Action                                              |
-| ---------------------------------------- | --------------------------------------------------- |
-| `npm.cmd run setup`                      | Install research backend and frontend dependencies. |
-| `npm.cmd run build`                      | Type-check and build the research frontend.         |
-| `npm.cmd start`                          | Start `backend/server.js` and serve the app.        |
-| `npm.cmd start -- --no-terminal`         | Start research without launching the terminal.      |
-| `npm.cmd start -- --port 8001`           | Choose a different research port.                   |
-| `npm.cmd run dev`                        | Watch backend source changes and restart.           |
-| `npm.cmd --prefix frontend run dev`      | Start Vite on port 5173.                            |
-| `npm.cmd --prefix backend run feed`      | Start the optional read-only quote worker.          |
-| `npm.cmd test`                           | Run research backend tests.                         |
-| `npm.cmd run test:smoke`                 | Run research desktop/mobile browser flows.          |
-| `npm.cmd --prefix trading-terminal test` | Run the terminal's Node/TypeScript tests.           |
+| Command                                  | Action                                                      |
+| ---------------------------------------- | ----------------------------------------------------------- |
+| `npm.cmd run setup`                      | Install research backend and frontend dependencies.         |
+| `npm.cmd run build`                      | Type-check and build the research frontend.                 |
+| `npm.cmd start`                          | Start `backend/server.js` and serve the app.                |
+| `npm.cmd start -- --no-terminal`         | Start research without launching the terminal.              |
+| `npm.cmd start -- --port 8001`           | Choose a different research port.                           |
+| `npm.cmd run dev`                        | Watch backend source changes and restart.                   |
+| `npm.cmd --prefix frontend run dev`      | Start Vite on port 5173.                                    |
+| `npm.cmd --prefix backend run feed`      | Start the optional read-only quote worker.                  |
+| `npm.cmd test`                           | Run research backend tests.                                 |
+| `npm.cmd run test:smoke`                 | Run research desktop/mobile browser flows.                  |
+| `npm.cmd run docs:screenshots`           | Capture fresh README screenshots from imported market data. |
+| `npm.cmd --prefix trading-terminal test` | Run the terminal's Node/TypeScript tests.                   |
 
 ## Development
 
@@ -280,15 +342,20 @@ PowerShell health check:
 Invoke-RestMethod http://127.0.0.1:8000/api/v1/system/health
 ```
 
-Example rate-of-change screen with an upper price bound of ₹500:
+Example authenticated rate-of-change screen from the browser console after signing in, with an upper price bound of ₹500:
 
-```powershell
-Invoke-RestMethod `
-    -Method Post `
-    -Uri http://127.0.0.1:8000/api/v1/market/scan `
-    -Headers @{ "X-Desk-Request" = "market" } `
-    -ContentType "application/json" `
-    -Body '{"algorithm":"roc","scope":"all","maximum":500}'
+```javascript
+const { csrf } = await fetch('/api/v1/market/auth/session').then(r => r.json());
+const screen = await fetch('/api/v1/market/scan', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-Desk-Request': 'market',
+    'X-CSRF-Token': csrf,
+  },
+  body: JSON.stringify({ algorithm: 'roc', scope: 'all', maximum: 500 }),
+}).then(r => r.json());
+console.log(screen);
 ```
 
 An empty result is valid when no stocks meet the filters or history requirements.
@@ -318,7 +385,19 @@ Backend tests cover reference calculations, import validation, account isolation
 
 Research tests use isolated databases and mocked AI/provider responses. They do not verify live provider entitlement, model access, or strategy profitability.
 
+### Refresh the screenshots
+
+After building the frontend and importing market data, run:
+
+```powershell
+npm.cmd run docs:screenshots
+```
+
+The capture script starts an isolated local server and browser, copies only public market tables, and saves seven PNGs plus a provenance manifest under `docs/screenshots/`. It uses an example watchlist and paper plan, makes no AI requests, and leaves the original database unchanged. Chromium must be installed as described above. See the [screenshot capture guide](docs/screenshots/README.md).
+
 ## Interview demo
+
+For the complete AI platform demo: create an account, open **Documents**, upload a source, ask a cited question, use **AI tools** to propose a watchlist change, approve it, and create a report schedule. A second account can verify that the first user's sources and reports are private. **Administration** is available to the first account.
 
 Prepare imported history before the interview. Import enough continuous sessions for your chosen indicator; **Best Search** needs valid inputs for all 20 calculations.
 
@@ -363,8 +442,10 @@ For a consistent database backup, stop its server and copy the database with any
 stock_research/
 ├── package.json               # Root setup, start, build, and test commands
 ├── README.md
+├── docs/screenshots/           # Actual UI screenshots and capture provenance
 ├── backend/
 │   ├── server.js              # Research server entry point
+│   ├── PLATFORM.md            # Authentication, RAG, MCP, approvals and report jobs
 │   ├── .env.example           # Shareable configuration template
 │   ├── .env                   # Local configuration; ignored by Git
 │   ├── package.json
@@ -400,9 +481,10 @@ stock_research/
 
 The current release supports local research and simulations. Public multi-user hosting, live brokerage execution, reconciled corporate-action history, and validated predictive models are outside its scope. The `architecture/` documents describe a proposed production system separately from this local runtime.
 
-The results reader accepts text and CSV; paste extracted text when working from a PDF. Review AI answers and scores against the displayed evidence and its date.
+The quick AI results reader accepts text and CSV; the personal Documents library additionally extracts text from PDFs and supports cited RAG conversations. Scanned PDFs require OCR before upload. Review AI answers and scores against the displayed evidence and its date.
 
 - [Backend operations and AI details](backend/README.md)
+- [Authenticated platform: RAG, MCP and automation](backend/PLATFORM.md)
 - [Frontend development](frontend/README.md)
 - [F&O paper terminal](trading-terminal/README.md)
 - [Optional fictional research replay](backend/REPLAY.md)

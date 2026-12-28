@@ -21,4 +21,4 @@ Account labels do not switch the broker’s login session. Confirm the account, 
 
 Build with `npm.cmd run build`. Install the test browser once with `npx.cmd playwright install chromium`, then run `npm.cmd run test:smoke`. Browser tests start an isolated backend, seed exchange-shaped data in a temporary database, and exercise search, watchlist, individual and market-wide scans, mobile navigation and optional paper flows.
 
-Market pages are implemented in MarketsApp.tsx, MarketStocks.tsx and StockScreens.tsx under src. The separate [replay screens](REPLAY.md) load only when the backend explicitly enables the rehearsal workspace.
+Browse, detail, screening and source views live in [src/market](src/market). Broker setup and balance controls live in [src/brokers](src/brokers). The chatbot widget is in [src/chat](src/chat), and signed-in views are in [src/platform](src/platform). The shared request client is [src/http.ts](src/http.ts). The separate [replay screens](REPLAY.md) load only when the backend explicitly enables the rehearsal workspace.

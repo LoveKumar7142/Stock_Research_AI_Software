@@ -1,0 +1,446 @@
+.authShell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: #f5f8fc;
+  color: #162c46;
+}
+.authStory {
+  background: linear-gradient(145deg, #142c47, #17406c);
+  color: white;
+  padding: 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 70px;
+}
+.authBrand,
+.authPromise {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.authBrand {
+  font-size: 21px;
+  font-weight: 700;
+}
+.authStory h1 {
+  font-size: clamp(34px, 4.5vw, 58px);
+  line-height: 1.14;
+  letter-spacing: -2px;
+  margin: 20px 0;
+}
+.authStory p {
+  max-width: 470px;
+  color: #c9d8eb;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.platformEyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #a9c9ff;
+  font-weight: 700;
+}
+.authPromise {
+  color: #bfd2e8;
+  font-size: 13px;
+}
+.authFormPanel {
+  display: grid;
+  place-items: center;
+  padding: 45px 30px;
+}
+.authForm {
+  width: min(100%, 420px);
+  display: grid;
+  gap: 19px;
+}
+.authForm h2 {
+  font-size: 30px;
+  margin: 0;
+}
+.authForm p {
+  margin: 0;
+  color: #60758d;
+}
+.authGlyph {
+  color: #254ee8;
+}
+.authForm label,
+.platformForm label,
+.platformGrid label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.authForm input,
+.platformForm input:not([type="checkbox"]),
+.platformForm select,
+.platformForm textarea,
+.platformGrid input,
+.platformGrid select,
+.platformColumns input:not([type="checkbox"]),
+.passwordInput > input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #cbd6e5;
+  border-radius: 8px;
+  background: #fff;
+  padding: 11px 12px;
+  font: inherit;
+  color: #1c344f;
+}
+.authForm small {
+  color: #667a90;
+  font-weight: 400;
+}
+.passwordInput {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.authForm .passwordInput > input,
+.platformForm .passwordInput > input:not([type="checkbox"]),
+.platformColumns .passwordInput > input:not([type="checkbox"]),
+.platformGrid .passwordInput > input,
+span.passwordInput > input {
+  padding-inline-end: 48px;
+}
+.passwordInput > button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #48617b;
+  cursor: pointer;
+}
+.passwordInput > button:hover {
+  color: #254ee8;
+}
+.authLinks {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+.authLinks button {
+  border: 0;
+  background: transparent;
+  color: #254ee8;
+  padding: 4px 0;
+}
+.platformError {
+  background: #fff1f0;
+  border: 1px solid #ecc6c3;
+  padding: 12px;
+  border-radius: 8px;
+  color: #95362d;
+  overflow-wrap: anywhere;
+}
+.platformSuccess {
+  background: #ecf8f2;
+  border: 1px solid #badccb;
+  color: #1c6248;
+  padding: 13px 16px;
+  border-radius: 9px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.platformSuccess p {
+  margin: 0 0 10px;
+}
+.platformSuccess input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.platformStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.platformStats strong {
+  display: block;
+  font-size: 29px;
+  margin-top: 8px;
+}
+.platformCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.platformLaunch {
+  text-decoration: none;
+  color: inherit;
+}
+.platformLaunch > svg {
+  color: #2452df;
+}
+.platformLaunch span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #254ee8;
+  font-size: 13px;
+}
+.platformColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 22px;
+}
+.platformColumns > * {
+  min-width: 0;
+}
+.platformForm {
+  display: grid;
+  gap: 16px;
+  margin: 14px 0;
+}
+.platformForm textarea {
+  resize: vertical;
+}
+.platformGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.platformActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 12px 0;
+}
+.platformActions > button,
+.tokenRow button,
+.platformSuccess > button,
+.documentList button {
+  padding: 7px 11px;
+  border: 1px solid #c9d5e5;
+  border-radius: 7px;
+  background: white;
+  font: inherit;
+  font-size: 12px;
+}
+.platformActions > button.primary {
+  background: #254ee8;
+  color: white;
+}
+.documentSelect {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px !important;
+}
+.documentSelect input {
+  width: 16px;
+  height: 16px;
+}
+.documentList {
+  display: grid;
+  gap: 15px;
+}
+.documentList article {
+  border-top: 1px solid #e0e7f0;
+  padding: 15px 0 0;
+}
+.documentList small,
+.tokenRow small {
+  display: block;
+  color: #6b7c91;
+  margin-top: 5px;
+}
+.platformMuted {
+  color: #78899d;
+}
+.platformText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+.conversationMessages {
+  display: grid;
+  gap: 15px;
+  margin: 20px 0;
+}
+.conversationMessage {
+  border: 1px solid #dce5ef;
+  padding: 18px;
+  border-radius: 10px;
+  background: #f7f9fd;
+}
+.conversationMessage.user {
+  background: #eef3ff;
+  margin-left: 10%;
+}
+.conversationMessage.assistant {
+  margin-right: 3%;
+}
+.conversationMessage small {
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  color: #59708c;
+}
+.sourceList {
+  display: grid;
+  gap: 8px;
+  margin-top: 15px;
+}
+.sourceList details {
+  background: white;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1px solid #dce5ef;
+  font-size: 13px;
+}
+.sourceList p {
+  white-space: pre-wrap;
+}
+.proposalCard {
+  border: 1px solid #d5dfed;
+  border-radius: 10px;
+  padding: 17px;
+  margin: 15px 0;
+  background: #fafcff;
+}
+.platformCode {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: #eef3ff;
+  border-radius: 8px;
+}
+.tokenRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+  overflow-wrap: anywhere;
+}
+.tokenRow > span {
+  min-width: 0;
+}
+.reportRun {
+  border-top: 1px solid #dce5ef;
+  padding: 17px 0;
+}
+.reportRun summary {
+  font-weight: 600;
+}
+.reportRun .platformActions a {
+  background: #eef3ff;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 13px;
+}
+.card.panel h2:has(svg) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.card.panel pre {
+  max-height: 400px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.card.panel details {
+  margin: 12px 0;
+}
+.accountSignout {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #617791;
+  font-size: 12px;
+}
+.platformAccountLink {
+  text-decoration: none;
+  color: inherit;
+}
+.platformAccountLink small {
+  display: block;
+}
+@media (max-width: 900px) {
+  .authStory {
+    padding: 35px;
+  }
+  .platformCards {
+    grid-template-columns: 1fr;
+  }
+  .platformColumns {
+    grid-template-columns: 1fr;
+  }
+  .authStory h1 {
+    font-size: 38px;
+  }
+}
+@media (max-width: 650px) {
+  .authShell {
+    grid-template-columns: 1fr;
+  }
+  .authStory {
+    padding: 27px;
+    gap: 24px;
+  }
+  .authStory h1 {
+    font-size: 31px;
+    letter-spacing: -1px;
+  }
+  .authStory p {
+    font-size: 14px;
+  }
+  .authPromise {
+    display: none;
+  }
+  .authFormPanel {
+    padding: 30px 22px;
+  }
+  .authForm h2 {
+    font-size: 25px;
+  }
+  .platformGrid {
+    grid-template-columns: 1fr;
+  }
+  .tokenRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .platformStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .conversationMessage.user {
+    margin-left: 0;
+  }
+  .conversationMessage.assistant {
+    margin-right: 0;
+  }
+  .marketHeading h1 {
+    overflow-wrap: anywhere;
+  }
+  .card.panel select,
+  .card.panel input:not([type="checkbox"]),
+  .card.panel textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .rowBetween:has(select) {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .platformColumns .panel {
+    padding: 18px;
+  }
+}
