@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-25T06:26:30.310Z",
+  "captured_at": "2026-12-28T04:15:58.785Z",
   "source": "Public market tables from locally imported NSE reports",
   "isolated_demo": true,
   "coverage": {
@@ -17,6 +17,14 @@
   ],
   "ai_responses_generated": false,
   "screenshots": [
+    {
+      "file": "chatbot.png",
+      "title": "Floating chatbot open on the guest Markets page",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
     {
       "file": "markets.png",
       "title": "Markets overview and equity directory",

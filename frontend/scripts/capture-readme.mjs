@@ -32,7 +32,7 @@ assert(
 
 // Only public instrument/report/candle tables are copied. Owner settings are excluded.
 process.env.DESK_LOAD_ENV = "0";
-const { marketDatabase } = await import("../../backend/src/database.js");
+const { marketDatabase } = await import("../../backend/src/market/repository.js");
 const demo = marketDatabase(temporaryDB);
 const source = new DatabaseSync(sourceFile, { readOnly: true });
 let coverage;
@@ -116,7 +116,12 @@ const server = spawn(
       DESK_BOOTSTRAP_TOKEN: "",
       DESK_AUTO_SYNC: "0",
       DESK_ENABLE_REPLAY: "0",
+      DESK_DEPLOYMENT: "local",
+      DESK_REPORT_WORKER: "inline",
+      DESK_AI_MODE: "free",
       OPENAI_API_KEY: "",
+      GROQ_API_KEY: "",
+      OPENROUTER_API_KEY: "",
       GROWW_ACCESS_TOKEN: "",
       UPSTOX_ACCESS_TOKEN: "",
       UPSTOX_MARKET_TOKEN: "",
@@ -232,7 +237,7 @@ try {
     route.request().url().startsWith(origin) ? route.continue() : route.abort(),
   );
   const page = await context.newPage();
-  await context.addCookies([
+  const documentationLogin = [
     {
       name: "si_session",
       value: cookie.slice("si_session=".length),
@@ -241,7 +246,7 @@ try {
       httpOnly: true,
       sameSite: "Strict",
     },
-  ]);
+  ];
   const pageErrors = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
   const navigate = async (hash, heading) => {
@@ -263,6 +268,16 @@ try {
     });
     console.log("Captured " + name + ".png");
   };
+  await navigate("markets", "Market overview");
+  await page.getByRole("button", { name: "Open chatbot", exact: true }).click();
+  await page.getByRole("region", { name: "Chatbot", exact: true }).waitFor();
+  await page.getByRole("textbox", { name: "Your question" }).fill(
+    "What does trading volume tell me?",
+  );
+  await capture("chatbot", "Floating chatbot open on the guest Markets page");
+
+  await context.addCookies(documentationLogin);
+  await page.reload();
   await navigate("markets", "Market overview");
   await page.getByRole("textbox", { name: "Search stocks" }).waitFor();
   await capture("markets", "Markets overview and equity directory");

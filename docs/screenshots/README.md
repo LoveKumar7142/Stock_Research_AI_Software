@@ -35,6 +35,7 @@ The source database is opened read-only. Only public market tables are copied in
 | File               | Screen                                                           |
 | ------------------ | ---------------------------------------------------------------- |
 | `markets.png`      | Desktop market overview and stock directory                      |
+| `chatbot.png`      | Floating chatbot on the guest Markets page with an unsent draft  |
 | `stock-detail.png` | Price history and individual-stock analysis                      |
 | `algorithms.png`   | Technical screen with a ranked shortlist                         |
 | `watchlist.png`    | Example saved-stock list                                         |

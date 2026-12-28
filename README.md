@@ -72,6 +72,12 @@ In free AI mode, the public chatbot can use five models across Groq and OpenRout
 
 These screens were captured from the running application in an isolated documentation workspace. The watchlist and paper budget are examples; personal accounts and API keys are excluded. Market prices come from imported reports and carry their displayed session dates.
 
+### Floating chatbot
+
+Open the robot from the Markets page to ask a general question without signing in. Drag the robot to reposition it. The screenshot shows a draft before sending.
+
+![Floating chatbot open over the guest Markets page with an example question in the input](docs/screenshots/chatbot.png)
+
 ### Stock research
 
 Open a company to inspect its daily closing-price chart, OHLCV values, and a selected algorithm's result. **AI se samjho** opens the research assistant with that stock selected.
